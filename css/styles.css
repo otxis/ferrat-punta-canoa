@@ -1,0 +1,764 @@
+/* ==========================================================================
+   FERRAT — Punta Canoa, Cartagena de Indias
+   Sistema editorial arquitectónico · 60 FPS GPU-accelerated
+   ========================================================================== */
+
+:root {
+  /* Paleta cromática oficial */
+  --color-mediterranean: #0E4D75;
+  --color-sand: #F7F5F0;
+  --color-sand-surface: #ECE8DF;
+  --color-night: #0B1924;
+  --color-night-surface: #122433;
+  --color-ink: #1A242B;
+  --color-muted: #5A6772;
+  --color-ink-on-dark: #F7F5F0;
+  --color-muted-on-dark: #B8C7D4;
+  --color-muted-on-blue: #D8E4EE;
+  --color-hairline: rgba(26, 36, 43, 0.14);
+  --color-hairline-dark: rgba(247, 245, 240, 0.16);
+
+  /* Tipografía */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Ritmo y curvas */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --measure-wrap: 1440px;
+  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
+  --space-scene: clamp(4.5rem, 8.5vw, 8.25rem);
+}
+
+/* ==========================================================================
+   Base & Superficies del navegador
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--color-mediterranean);
+  scroll-behavior: smooth;
+  scrollbar-color: rgba(14, 77, 117, 0.4) var(--color-sand);
+  scrollbar-width: thin;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior-y: none;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--color-sand);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: rgba(14, 77, 117, 0.12);
+}
+
+::selection {
+  background-color: var(--color-mediterranean);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-mediterranean);
+  outline-offset: 4px;
+}
+
+.closing :focus-visible,
+.scene--night :focus-visible {
+  outline-color: #FFFFFF;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-sand);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 77, 117, 0.35);
+}
+
+/* Skip link accesible */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-ink);
+  color: var(--color-sand);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translate3d(0, -150%, 0);
+  transition: transform 0.2s var(--ease-editorial);
+}
+
+.skip-link:focus-visible {
+  transform: translate3d(0, 0, 0);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--measure-wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ==========================================================================
+   0. Intro Cortina Arquitectónica + Capítulo I (Inspiración)
+   ========================================================================== */
+
+.opening-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: clip;
+  background-color: var(--color-sand);
+}
+
+.intro-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding:
+    max(2rem, env(safe-area-inset-top))
+    max(1.5rem, env(safe-area-inset-right))
+    max(2.5rem, env(safe-area-inset-bottom))
+    max(1.5rem, env(safe-area-inset-left));
+  background-color: var(--color-mediterranean);
+  color: #FFFFFF;
+  text-align: center;
+  will-change: transform;
+}
+
+.wave-texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.intro-curtain__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 44rem;
+  will-change: transform, opacity;
+}
+
+.brand-wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(4.5rem, 13vw, 10rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.intro-curtain__subtitle {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.72rem, 1.15vw, 0.875rem);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.intro-curtain__location {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(0.875rem, 1.3vw, 1rem);
+  letter-spacing: 0.08em;
+  color: var(--color-muted-on-blue);
+}
+
+.intro-cue {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.75rem, env(safe-area-inset-bottom));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform, opacity;
+}
+
+.intro-cue__line {
+  width: 1px;
+  height: 2.5rem;
+  background-color: rgba(255, 255, 255, 0.78);
+  transform-origin: top center;
+  animation: cue-pulse 2.2s var(--ease-editorial) infinite;
+}
+
+.intro-cue__label {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted-on-blue);
+}
+
+@keyframes cue-pulse {
+  0% {
+    opacity: 0.25;
+    transform: scaleY(0.45);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0.25;
+    transform: scaleY(0.45);
+  }
+}
+
+/* Capítulo I debajo de la cortina */
+.scene-inspiracion {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--color-sand);
+}
+
+.media-frame.scene-inspiracion__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  will-change: transform;
+}
+
+.scene-inspiracion__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(247, 245, 240, 0.96) 0%,
+    rgba(247, 245, 240, 0.88) 34%,
+    rgba(247, 245, 240, 0.46) 58%,
+    rgba(247, 245, 240, 0.12) 100%
+  );
+}
+
+.scene-inspiracion__content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: clamp(2.25rem, 6vh, 4.75rem);
+  padding-top: 2rem;
+  will-change: transform, opacity;
+}
+
+.scene-inspiracion__copy {
+  max-width: 46rem;
+}
+
+/* ==========================================================================
+   Tipografía Editorial de Escenas
+   ========================================================================== */
+
+.scene__eyebrow {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(0.72rem, 1vw, 0.8125rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-mediterranean);
+}
+
+.scene__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.05rem, 4.1vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.scene__title--hero {
+  font-size: clamp(2rem, 4.3vw, 3.85rem);
+  margin-bottom: 1.1rem;
+}
+
+.scene__text {
+  margin: 0;
+  max-width: 60ch;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(0.975rem, 1.25vw, 1.1rem);
+  line-height: 1.68;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+.scene-inspiracion .scene__text {
+  color: var(--color-ink);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   Capítulos y Retículas de Escena
+   ========================================================================== */
+
+.chapter-group {
+  background-color: var(--color-sand);
+}
+
+.scene {
+  padding-block: var(--space-scene);
+  background-color: var(--color-sand);
+}
+
+.scene__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 3rem;
+  margin-bottom: clamp(2rem, 4.2vw, 3.5rem);
+}
+
+@media (min-width: 900px) {
+  .scene__header {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+  }
+
+  .scene__header .scene__text {
+    justify-self: end;
+  }
+}
+
+/* Split scenes (texto siempre primero en móvil) */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+
+.split-grid__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.split-grid__copy .scene__eyebrow {
+  margin-bottom: 0;
+}
+
+@media (min-width: 960px) {
+  .split-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .scene--split-reverse .split-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .scene--split-reverse .split-grid__copy {
+    order: 2;
+  }
+
+  .scene--split-reverse .split-grid__media {
+    order: 1;
+  }
+}
+
+/* Díptico sincronizado al scroll (Escena 4B) */
+.diptych {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.8vw, 2.5rem);
+}
+
+@media (min-width: 768px) {
+  .diptych {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.diptych__item {
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Capítulo V — Atmósfera Nocturna (#0B1924) y Retorno Luminoso (#F7F5F0)
+   ========================================================================== */
+
+.chapter-mar {
+  background-color: var(--color-sand);
+}
+
+.atmosphere-bridge {
+  height: clamp(4rem, 9vw, 8rem);
+  width: 100%;
+}
+
+.atmosphere-bridge--to-night {
+  background: linear-gradient(180deg, var(--color-sand) 0%, var(--color-night) 100%);
+}
+
+.atmosphere-bridge--to-light {
+  background: linear-gradient(180deg, var(--color-night) 0%, var(--color-sand) 100%);
+}
+
+.scene--night {
+  background-color: var(--color-night);
+  color: var(--color-ink-on-dark);
+}
+
+.scene--night .scene__eyebrow {
+  color: var(--color-muted-on-dark);
+}
+
+.scene--night .scene__title {
+  color: var(--color-ink-on-dark);
+}
+
+.scene--night .scene__text {
+  color: var(--color-muted-on-dark);
+}
+
+/* ==========================================================================
+   Contenedores Fotográficos, Nitidez y Fallback Elegante
+   ========================================================================== */
+
+.media-frame {
+  position: relative;
+  width: 100%;
+  overflow: clip;
+  background-color: var(--color-sand-surface);
+  aspect-ratio: 16 / 10;
+}
+
+.media-frame--wide {
+  aspect-ratio: 16 / 10;
+}
+
+.media-frame--panoramic {
+  aspect-ratio: 16 / 9;
+}
+
+.media-frame--split {
+  aspect-ratio: 4 / 3;
+}
+
+.media-frame--diptych {
+  aspect-ratio: 4 / 3;
+}
+
+.media-frame--dark {
+  background-color: var(--color-night-surface);
+}
+
+.media-frame--plan {
+  aspect-ratio: auto;
+  min-height: clamp(320px, 62dvh, 720px);
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.75rem);
+  background-color: #FBF9F5;
+  border: 1px solid var(--color-hairline);
+}
+
+.media-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.media-frame--plan img.media-plan {
+  width: 100%;
+  height: auto;
+  max-height: 74dvh;
+  object-fit: contain;
+}
+
+.media-parallax {
+  transform: scale(1.08);
+  will-change: transform;
+}
+
+.media-zoom,
+.media-zoom-soft {
+  will-change: transform;
+}
+
+/* Estado de carga y fallback */
+.media-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background-color: var(--color-sand-surface);
+  color: var(--color-ink);
+  transition: opacity 0.35s var(--ease-editorial), visibility 0.35s var(--ease-editorial);
+}
+
+.media-fallback--dark {
+  background-color: var(--color-night-surface);
+  color: var(--color-ink-on-dark);
+}
+
+.media-fallback--hero {
+  align-items: start;
+  padding-top: clamp(3.5rem, 11vh, 7.5rem);
+}
+
+.media-fallback__frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: min(100%, 28rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) 1.5rem;
+  border: 1px solid var(--color-hairline);
+  text-align: center;
+}
+
+.media-fallback--dark .media-fallback__frame {
+  border-color: var(--color-hairline-dark);
+}
+
+.media-fallback__brand {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1;
+  color: var(--color-mediterranean);
+}
+
+.media-fallback--dark .media-fallback__brand {
+  color: var(--color-ink-on-dark);
+}
+
+.media-fallback__status {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.media-fallback--dark .media-fallback__status {
+  color: var(--color-muted-on-dark);
+}
+
+.media-fallback__path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.75rem, 1vw, 0.85rem);
+  color: var(--color-ink);
+  word-break: break-word;
+}
+
+.media-fallback--dark .media-fallback__path {
+  color: var(--color-ink-on-dark);
+}
+
+.media-frame.is-loaded .media-fallback {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.media-frame.is-missing img {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.media-frame.is-missing .media-fallback {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================================================
+   7. Cierre Minimalista (#0E4D75)
+   ========================================================================== */
+
+.closing {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  place-items: center;
+  min-height: 62dvh;
+  padding-block: clamp(4.5rem, 10vw, 7.5rem);
+  padding-bottom: max(4.5rem, env(safe-area-inset-bottom));
+  background-color: var(--color-mediterranean);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.closing__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.brand-wordmark--closing {
+  font-size: clamp(3.75rem, 9.5vw, 7.25rem);
+}
+
+.closing__location {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.72rem, 1.1vw, 0.85rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-muted-on-blue);
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  margin-top: 1.5rem;
+  padding: 0.65rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: transform 0.25s var(--ease-editorial), background-color 0.25s var(--ease-editorial), border-color 0.25s var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back-to-top:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.78);
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.back-to-top:active {
+  transform: translate3d(0, 0, 0);
+}
+
+.back-to-top__icon {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Adaptación móvil específica (< 768px)
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .scene-inspiracion__veil {
+    background: linear-gradient(
+      to top,
+      rgba(247, 245, 240, 0.98) 0%,
+      rgba(247, 245, 240, 0.92) 48%,
+      rgba(247, 245, 240, 0.45) 72%,
+      rgba(247, 245, 240, 0.14) 100%
+    );
+  }
+
+  .media-fallback--hero {
+    padding-top: clamp(2.5rem, 8vh, 4rem);
+  }
+
+  .media-frame--panoramic {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ==========================================================================
+   Accesibilidad: Movimiento reducido
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .opening-stage {
+    height: auto;
+    min-height: 0;
+  }
+
+  .intro-curtain,
+  .scene-inspiracion {
+    position: relative;
+    min-height: 100dvh;
+  }
+
+  .intro-cue__line {
+    animation: none;
+  }
+
+  .media-parallax {
+    transform: none;
+    will-change: auto;
+  }
+
+  .intro-curtain,
+  .intro-curtain__inner,
+  .intro-cue,
+  .scene-inspiracion__media,
+  .scene-inspiracion__content,
+  .diptych__item,
+  .media-zoom,
+  .media-zoom-soft {
+    will-change: auto;
+  }
+}
