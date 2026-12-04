@@ -1,6 +1,6 @@
 /* ==========================================================================
    FERRAT — Punta Canoa, Cartagena de Indias
-   Sistema editorial arquitectónico · 60 FPS GPU-accelerated
+   Sistema editorial arquitectónico · Lenis + GSAP ScrollTrigger a 60 FPS
    ========================================================================== */
 
 :root {
@@ -26,11 +26,12 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --measure-wrap: 1440px;
   --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
-  --space-scene: clamp(4.5rem, 8.5vw, 8.25rem);
+  --space-scene: clamp(4.5rem, 8.5vw, 8rem);
 }
 
 /* ==========================================================================
-   Base & Superficies del navegador
+   Base, Lenis y Superficies del Navegador
+   (Sin overflow-x en html/body para preservar ScrollTrigger pin: true)
    ========================================================================== */
 
 *,
@@ -42,11 +43,26 @@
 html {
   margin: 0;
   padding: 0;
-  overflow-x: clip;
   background-color: var(--color-mediterranean);
-  scroll-behavior: smooth;
   scrollbar-color: rgba(14, 77, 117, 0.4) var(--color-sand);
   scrollbar-width: thin;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 @media (pointer: fine) {
@@ -58,7 +74,6 @@ html {
 body {
   margin: 0;
   padding: 0;
-  overflow-x: clip;
   background-color: var(--color-sand);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -127,14 +142,70 @@ body {
 }
 
 /* ==========================================================================
-   0. Intro Cortina Arquitectónica + Capítulo I (Inspiración)
+   Identidad Caligráfica SVG "Ferrat" & Marca de Agua "F" Gigante
+   ========================================================================== */
+
+.brand-logo {
+  margin: 0;
+  line-height: 0;
+}
+
+.ferrat-signature {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.ferrat-signature .sig-path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ferrat-signature--hero {
+  width: clamp(14rem, 34vw, 24rem);
+  color: #FFFFFF;
+}
+
+.ferrat-signature--editorial {
+  width: clamp(9.5rem, 16vw, 13.5rem);
+  color: var(--color-mediterranean);
+}
+
+.ferrat-signature--closing {
+  width: clamp(11.5rem, 24vw, 18.5rem);
+  color: #FFFFFF;
+}
+
+.watermark-f {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.07;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.watermark-f--light {
+  color: #FFFFFF;
+}
+
+.watermark-f--blue {
+  color: var(--color-mediterranean);
+}
+
+/* ==========================================================================
+   0. Intro Cortina Arquitectónica + Capítulo I (Nuestra Inspiración)
    ========================================================================== */
 
 .opening-stage {
   position: relative;
   width: 100%;
   height: 100dvh;
-  min-height: 600px;
+  min-height: 620px;
   overflow: clip;
   background-color: var(--color-sand);
 }
@@ -153,16 +224,8 @@ body {
   background-color: var(--color-mediterranean);
   color: #FFFFFF;
   text-align: center;
+  overflow: clip;
   will-change: transform;
-}
-
-.wave-texture {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.06;
-  pointer-events: none;
 }
 
 .intro-curtain__inner {
@@ -171,24 +234,13 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   max-width: 44rem;
   will-change: transform, opacity;
 }
 
-.brand-wordmark {
-  margin: 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(4.5rem, 13vw, 10rem);
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  color: #FFFFFF;
-}
-
 .intro-curtain__subtitle {
-  margin: 0.85rem 0 0;
+  margin: 0.75rem 0 0;
   font-family: var(--font-sans);
   font-weight: 400;
   font-size: clamp(0.72rem, 1.15vw, 0.875rem);
@@ -251,14 +303,15 @@ body {
   }
 }
 
-/* Capítulo I debajo de la cortina */
+/* Capítulo I — Nuestra Inspiración (bajo la cortina) */
 .scene-inspiracion {
   position: absolute;
   inset: 0;
   z-index: 1;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   background-color: var(--color-sand);
+  overflow: clip;
 }
 
 .media-frame.scene-inspiracion__media {
@@ -275,24 +328,64 @@ body {
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
-    to top,
-    rgba(247, 245, 240, 0.96) 0%,
-    rgba(247, 245, 240, 0.88) 34%,
-    rgba(247, 245, 240, 0.46) 58%,
-    rgba(247, 245, 240, 0.12) 100%
+    to bottom,
+    rgba(247, 245, 240, 0.76) 0%,
+    rgba(247, 245, 240, 0.62) 48%,
+    rgba(247, 245, 240, 0.72) 100%
   );
+}
+
+.scene-inspiracion .watermark-f {
+  z-index: 1;
 }
 
 .scene-inspiracion__content {
   position: relative;
   z-index: 2;
-  padding-bottom: clamp(2.25rem, 6vh, 4.75rem);
-  padding-top: 2rem;
+  padding-block: clamp(2rem, 5vh, 4rem);
   will-change: transform, opacity;
 }
 
-.scene-inspiracion__copy {
-  max-width: 46rem;
+.inspiracion-layout {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3.2vw, 2.75rem);
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.inspiracion-layout__header .scene__eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+.inspiracion-layout__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 3.5rem);
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .inspiracion-layout__body {
+    grid-template-columns: minmax(11rem, 0.42fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .inspiracion-layout__mark {
+    justify-self: center;
+  }
+}
+
+.inspiracion-layout__prose {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.inspiracion-layout__prose .scene__text {
+  color: var(--color-ink);
+  font-weight: 400;
+  max-width: 58ch;
 }
 
 /* ==========================================================================
@@ -313,7 +406,7 @@ body {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.05rem, 4.1vw, 3.65rem);
+  font-size: clamp(2rem, 3.9vw, 3.5rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--color-ink);
@@ -321,8 +414,7 @@ body {
 }
 
 .scene__title--hero {
-  font-size: clamp(2rem, 4.3vw, 3.85rem);
-  margin-bottom: 1.1rem;
+  font-size: clamp(1.9rem, 4vw, 3.55rem);
 }
 
 .scene__text {
@@ -330,35 +422,41 @@ body {
   max-width: 60ch;
   font-family: var(--font-sans);
   font-weight: 300;
-  font-size: clamp(0.975rem, 1.25vw, 1.1rem);
-  line-height: 1.68;
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  line-height: 1.65;
   color: var(--color-muted);
   text-wrap: pretty;
 }
 
-.scene-inspiracion .scene__text {
-  color: var(--color-ink);
-  font-weight: 400;
-}
-
 /* ==========================================================================
-   Capítulos y Retículas de Escena
+   Capítulos, Escenas Ancladas (100dvh) y Retículas
    ========================================================================== */
 
 .chapter-group {
   background-color: var(--color-sand);
+  overflow-x: clip;
 }
 
 .scene {
   padding-block: var(--space-scene);
   background-color: var(--color-sand);
+  overflow-x: clip;
+}
+
+@media (min-width: 900px) {
+  .scene--pinned {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(2.25rem, 4.5vh, 4rem);
+  }
 }
 
 .scene__header {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem 3rem;
-  margin-bottom: clamp(2rem, 4.2vw, 3.5rem);
+  gap: 1.15rem 3rem;
+  margin-bottom: clamp(1.5rem, 3.2vw, 2.75rem);
 }
 
 @media (min-width: 900px) {
@@ -376,14 +474,14 @@ body {
 .split-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2rem, 4.5vw, 4.5rem);
+  gap: clamp(1.75rem, 4vw, 4rem);
   align-items: center;
 }
 
 .split-grid__copy {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.05rem;
 }
 
 .split-grid__copy .scene__eyebrow {
@@ -412,7 +510,7 @@ body {
 .diptych {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.25rem, 2.8vw, 2.5rem);
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
 }
 
 @media (min-width: 768px) {
@@ -432,10 +530,11 @@ body {
 
 .chapter-mar {
   background-color: var(--color-sand);
+  overflow-x: clip;
 }
 
 .atmosphere-bridge {
-  height: clamp(4rem, 9vw, 8rem);
+  height: clamp(3.5rem, 8vw, 7rem);
   width: 100%;
 }
 
@@ -465,7 +564,7 @@ body {
 }
 
 /* ==========================================================================
-   Contenedores Fotográficos, Nitidez y Fallback Elegante
+   Contenedores Fotográficos, Proporciones Nativas y Nitidez
    ========================================================================== */
 
 .media-frame {
@@ -473,23 +572,60 @@ body {
   width: 100%;
   overflow: clip;
   background-color: var(--color-sand-surface);
-  aspect-ratio: 16 / 10;
-}
-
-.media-frame--wide {
-  aspect-ratio: 16 / 10;
-}
-
-.media-frame--panoramic {
   aspect-ratio: 16 / 9;
 }
 
-.media-frame--split {
-  aspect-ratio: 4 / 3;
+.media-frame--map {
+  aspect-ratio: 2400 / 1360;
+  width: min(100%, calc(60dvh * 2400 / 1360));
+  margin-inline: auto;
+  border: 1px solid var(--color-hairline);
+}
+
+.media-frame--square {
+  aspect-ratio: 1 / 1;
+  width: min(100%, 74dvh);
+  margin-inline: auto;
+}
+
+.media-frame--eje {
+  aspect-ratio: 1280 / 769;
+}
+
+.media-frame--acceso {
+  aspect-ratio: 1280 / 716;
+}
+
+.media-frame--wide169 {
+  aspect-ratio: 16 / 9;
+}
+
+.media-frame--pinned-wide {
+  aspect-ratio: 16 / 9;
+  width: min(100%, calc(60dvh * 16 / 9));
+  margin-inline: auto;
 }
 
 .media-frame--diptych {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
+}
+
+.media-frame--ultrawide {
+  aspect-ratio: 1146 / 589;
+}
+
+.media-frame--casa-front {
+  aspect-ratio: 1536 / 871;
+}
+
+.media-frame--casa-back {
+  aspect-ratio: 1536 / 910;
+}
+
+.media-frame--interior {
+  aspect-ratio: 1266 / 898;
+  max-width: 1120px;
+  margin-inline: auto;
 }
 
 .media-frame--dark {
@@ -501,7 +637,7 @@ body {
   min-height: clamp(320px, 62dvh, 720px);
   display: grid;
   place-items: center;
-  padding: clamp(1rem, 3vw, 2.75rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
   background-color: #FBF9F5;
   border: 1px solid var(--color-hairline);
 }
@@ -645,11 +781,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.1rem;
-}
-
-.brand-wordmark--closing {
-  font-size: clamp(3.75rem, 9.5vw, 7.25rem);
+  gap: 1.05rem;
 }
 
 .closing__location {
@@ -668,7 +800,7 @@ body {
   justify-content: center;
   gap: 0.65rem;
   min-height: 44px;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   padding: 0.65rem 1.4rem;
   border: 1px solid rgba(255, 255, 255, 0.36);
   color: #FFFFFF;
@@ -699,66 +831,51 @@ body {
 }
 
 /* ==========================================================================
-   Adaptación móvil específica (< 768px)
+   Adaptación móvil y tablet (< 900px)
    ========================================================================== */
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
+  .media-frame--map,
+  .media-frame--pinned-wide,
+  .media-frame--square {
+    width: 100%;
+  }
+
+  .scene-inspiracion {
+    align-items: flex-end;
+  }
+
+  .scene-inspiracion__content {
+    padding-bottom: max(2.25rem, env(safe-area-inset-bottom));
+  }
+
   .scene-inspiracion__veil {
     background: linear-gradient(
       to top,
-      rgba(247, 245, 240, 0.98) 0%,
-      rgba(247, 245, 240, 0.92) 48%,
-      rgba(247, 245, 240, 0.45) 72%,
-      rgba(247, 245, 240, 0.14) 100%
+      rgba(247, 245, 240, 0.92) 0%,
+      rgba(247, 245, 240, 0.82) 60%,
+      rgba(247, 245, 240, 0.45) 100%
     );
   }
+}
 
-  .media-fallback--hero {
-    padding-top: clamp(2.5rem, 8vh, 4rem);
+@media (max-width: 767px) {
+  .inspiracion-layout__prose {
+    gap: 0.65rem;
   }
 
-  .media-frame--panoramic {
-    aspect-ratio: 16 / 10;
+  .inspiracion-layout__prose .scene__text {
+    font-size: 0.92rem;
+    line-height: 1.55;
   }
 }
 
 /* ==========================================================================
-   Accesibilidad: Movimiento reducido
+   Accesibilidad: Movimiento reducido (sin romper la cortina ni el scroll)
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .opening-stage {
-    height: auto;
-    min-height: 0;
-  }
-
-  .intro-curtain,
-  .scene-inspiracion {
-    position: relative;
-    min-height: 100dvh;
-  }
-
   .intro-cue__line {
     animation: none;
-  }
-
-  .media-parallax {
-    transform: none;
-    will-change: auto;
-  }
-
-  .intro-curtain,
-  .intro-curtain__inner,
-  .intro-cue,
-  .scene-inspiracion__media,
-  .scene-inspiracion__content,
-  .diptych__item,
-  .media-zoom,
-  .media-zoom-soft {
-    will-change: auto;
   }
 }
