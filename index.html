@@ -2,27 +2,47 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ferrat — Punta Canoa, Cartagena de Indias</title>
-  <meta name="description" content="Proyecto urbano y turístico en Punta Canoa, Cartagena de Indias. Inspirado en Saint-Jean-Cap-Ferrat y el Caribe colombiano.">
-  <meta name="theme-color" content="#164E78">
+  <meta name="description" content="Proyecto urbano y turístico en Punta Canoa, Cartagena de Indias. Inspirado en Saint-Jean-Cap-Ferrat y la luz del Caribe colombiano.">
+  <meta name="theme-color" content="#0E1E2E">
   <meta property="og:title" content="Ferrat — Punta Canoa, Cartagena de Indias">
-  <meta property="og:description" content="Proyecto urbano y turístico en Punta Canoa, Cartagena de Indias. Inspirado en Saint-Jean-Cap-Ferrat y el Caribe colombiano.">
+  <meta property="og:description" content="Proyecto urbano y turístico en Punta Canoa, Cartagena de Indias. Lujo costero entre la Riviera Francesa y el Caribe colombiano.">
   <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/MaisonNeueExt-Book.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/MaisonNeueExt-Bold.woff2" crossorigin>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al recorrido</a>
 
-  <!-- Telemetría vertical editorial fija en el margen izquierdo -->
-  <aside class="scroll-telemetry is-light" aria-hidden="true">
+  <!-- 0. MICRO-INTRO PRELOADER (1.2s) -->
+  <div class="preloader" data-preloader aria-hidden="true">
+    <div class="preloader__glow"></div>
+    <div class="preloader__inner">
+      <img
+        class="preloader__logo"
+        src="./assets/img/logo-ferrat-white.png"
+        width="1918"
+        height="796"
+        loading="eager"
+        decoding="async"
+        alt="">
+      <span class="preloader__line"></span>
+    </div>
+  </div>
+
+  <!-- INDICADOR LATERAL MINIMALISTA (initScrollBar) -->
+  <aside class="scroll-telemetry is-light" data-s-bar aria-hidden="true">
     <div class="telemetry__counter">
-      <span class="telemetry__current" id="telemetry-current">01</span>
+      <span class="telemetry__current" id="telemetry-current" data-s-bar-label>01</span>
       <span class="telemetry__sep">/</span>
       <span class="telemetry__total">07</span>
     </div>
@@ -38,32 +58,63 @@
   </aside>
 
   <main id="contenido">
-    <!-- 0. HERO DIMENSIONAL CIELO COSTERO (#164E78 -> #7BA9CC) + NUBES REALES + DOMO CURVO -->
-    <section class="hero-sky" id="inicio" data-chapter="01" data-telemetry="light" aria-label="Presentación de Ferrat">
-      <div class="hero-sky__horizon-photo" aria-hidden="true">
-        <img
-          src="./assets/img/01-inspiracion.jpg"
-          width="1920"
-          height="1072"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          alt="">
-      </div>
-      <div class="hero-sky__horizon-veil" aria-hidden="true"></div>
+    <!-- 1. PORTADA HERO INMERSIVA — MAÑANA / ATARDECER (100dvh Pinned) -->
+    <section class="hero" id="inicio" data-chapter="01" data-telemetry="light" data-tabs-hero aria-label="Presentación de Ferrat Punta Canoa">
+      <div class="hero__stage">
+        <div class="hero__media-layer" id="hero-media-layer">
+          <!-- Escena Mañana (por defecto) -->
+          <div class="hero__tab-panel is-active" data-tab-content="manana">
+            <img
+              class="hero__bg-img"
+              data-tab="img"
+              src="./assets/img/12-experiencia-frente-mar.jpg"
+              width="1280"
+              height="720"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              alt="Playa luminosa, palmeras y mar turquesa frente al club de playa de Ferrat en la mañana">
+          </div>
+          <!-- Escena Atardecer -->
+          <div class="hero__tab-panel" data-tab-content="atardecer" hidden>
+            <img
+              class="hero__bg-img"
+              data-tab="img"
+              src="./assets/img/11-beach-club-atardecer.jpg"
+              width="1280"
+              height="720"
+              loading="eager"
+              decoding="async"
+              alt="Club de playa de Ferrat iluminado en la hora dorada y atardecer del Caribe">
+          </div>
+        </div>
 
-      <!-- Plano atmosférico trasero: nube-1 -->
-      <div class="hero-cloud hero-cloud--back" aria-hidden="true">
-        <picture>
-          <source srcset="./assets/img/nube-1-web.webp" type="image/webp">
-          <img src="./assets/img/nube-1.png" width="2500" height="1667" loading="eager" fetchpriority="high" decoding="async" alt="">
-        </picture>
-      </div>
+        <div class="hero__scrim" aria-hidden="true"></div>
 
-      <!-- Identidad central -->
-      <div class="wrap hero-sky__center">
-        <p class="hero-sky__eyebrow">PROYECTO URBANO EN PUNTA CANOA</p>
-        <h1 class="hero-sky__brand" aria-label="Ferrat" translate="no">
+        <!-- Nubes .avif flotando en el cielo tras el preloader -->
+        <div class="hero-clouds" aria-hidden="true">
+          <div class="hero-cloud hero-cloud--back">
+            <picture>
+              <source srcset="./assets/img/clouds/cloud-3.avif" type="image/avif">
+              <img src="./assets/img/clouds/cloud-3.webp" width="1400" height="933" loading="eager" decoding="async" alt="">
+            </picture>
+          </div>
+          <div class="hero-cloud hero-cloud--left">
+            <picture>
+              <source srcset="./assets/img/clouds/cloud-1.avif" type="image/avif">
+              <img src="./assets/img/clouds/cloud-1.webp" width="1600" height="1067" loading="eager" decoding="async" alt="">
+            </picture>
+          </div>
+          <div class="hero-cloud hero-cloud--right">
+            <picture>
+              <source srcset="./assets/img/clouds/cloud-2.avif" type="image/avif">
+              <img src="./assets/img/clouds/cloud-2.webp" width="1800" height="900" loading="eager" decoding="async" alt="">
+            </picture>
+          </div>
+        </div>
+
+        <!-- Composición Tipográfica Central -->
+        <div class="wrap hero__content">
           <img
             class="ferrat-logo ferrat-logo--hero"
             src="./assets/img/logo-ferrat-white.png"
@@ -73,560 +124,542 @@
             fetchpriority="high"
             decoding="async"
             alt="Ferrat">
-        </h1>
-        <p class="hero-sky__monument">
-          <span class="display-condensed">Punta Canoa</span>
-        </p>
-        <p class="hero-sky__tagline">Lo mejor del Mediterráneo en el Caribe colombiano</p>
-        <p class="hero-sky__meta">CARTAGENA DE INDIAS, COLOMBIA</p>
-      </div>
-
-      <!-- Planos frontales de nubes que se abren lateralmente con el scroll -->
-      <div class="hero-cloud hero-cloud--left" aria-hidden="true">
-        <picture>
-          <source srcset="./assets/img/nube-2-web.webp" type="image/webp">
-          <img src="./assets/img/nube-2.png" width="4500" height="2860" loading="eager" fetchpriority="high" decoding="async" alt="">
-        </picture>
-      </div>
-      <div class="hero-cloud hero-cloud--right" aria-hidden="true">
-        <picture>
-          <source srcset="./assets/img/nube-2-web.webp" type="image/webp">
-          <img src="./assets/img/nube-2.png" width="4500" height="2860" loading="eager" fetchpriority="high" decoding="async" alt="">
-        </picture>
-      </div>
-
-      <!-- Domo curvo inferior en marfil (#F6F4EF) -->
-      <div class="dome-arch dome-arch--hero" aria-hidden="true">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path d="M0,120 Q720,-36 1440,120 L1440,120 L0,120 Z" fill="#F6F4EF"/>
-        </svg>
-      </div>
-    </section>
-
-    <!-- 1. MANIFIESTO BOTÁNICO EN MARFIL (#F6F4EF) + INSPIRACIÓN -->
-    <section class="scene scene--ivory scene--manifesto" id="capitulo-01" data-chapter="01" data-telemetry="dark" aria-labelledby="titulo-01">
-      <!-- Enmarcado superior de palmas tropicales reales -->
-      <div class="botanical-canopy" aria-hidden="true">
-        <picture>
-          <source srcset="./assets/img/palma-der-web.webp" type="image/webp">
-          <img src="./assets/img/palma-der.png" width="5824" height="3264" loading="eager" decoding="async" alt="">
-        </picture>
-      </div>
-
-      <!-- Ramo inferior izquierdo (monstera, palma y helecho) -->
-      <div class="botanical-corner" aria-hidden="true">
-        <picture>
-          <source srcset="./assets/img/palma-izq-web.webp" type="image/webp">
-          <img src="./assets/img/palma-izq.png" width="4096" height="4096" loading="eager" decoding="async" alt="">
-        </picture>
-      </div>
-
-      <div class="wrap manifesto-wrap">
-        <header class="manifesto-head reveal-group">
-          <img
-            class="ferrat-logo ferrat-logo--manifesto reveal-item"
-            src="./assets/img/logo-ferrat-navy.png"
-            width="1918"
-            height="796"
-            loading="eager"
-            decoding="async"
-            alt="Ferrat">
-          <p class="scene__eyebrow reveal-item">01 / NUESTRA INSPIRACIÓN</p>
-          <h2 class="scene__title scene__title--monumental reveal-item" id="titulo-01">
-            <span class="display-condensed">Mediterráneo en el Caribe</span>
-          </h2>
-          <p class="scene__quote reveal-item">Lo mejor del Mediterráneo cobra vida en el Caribe colombiano.</p>
-        </header>
-
-        <div class="manifesto-prose reveal-group">
-          <p class="scene__text reveal-item">Inspirado en uno de los rincones más sofisticados de la Riviera Francesa: Saint-Jean-Cap-Ferrat.</p>
-          <p class="scene__text reveal-item"><span translate="no">FERRAT</span> trae a Punta Canoa una nueva forma de habitar el lujo, donde la sofisticación europea se funde con la calidez auténtica del Caribe.</p>
-          <p class="scene__text reveal-item">Y donde cada espacio ha sido creado para quienes saben que la belleza vive en los detalles.</p>
-          <p class="scene__text reveal-item">Porque vivir en <span translate="no">FERRAT</span> no es adquirir una propiedad. Es pertenecer a algo verdaderamente extraordinario.</p>
+          <h1 class="hero__title">
+            <span translate="no">FERRAT</span> · PUNTA CANOA
+          </h1>
+          <p class="hero__meta">CARTAGENA DE INDIAS · CARIBE COLOMBIANO</p>
         </div>
 
-        <figure class="manifesto-shoreline">
-          <div class="media-frame media-frame--wide169 media-wipe">
-            <img
-              class="media-zoom-soft"
-              src="./assets/img/01-inspiracion.jpg"
-              width="1920"
-              height="1072"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              alt="Olas turquesa suaves sobre arena blanca iluminada en el Caribe colombiano">
+        <!-- Selector Mañana / Atardecer -->
+        <div class="hero__controls wrap">
+          <div class="hero-s_tabs" role="tablist" aria-label="Ambiente de luz">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="hero-tab is-active"
+              data-tab-trigger="manana">
+              MAÑANA
+            </button>
+            <span class="hero-s_tabs_divider is-manana" aria-hidden="true"></span>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="hero-tab"
+              data-tab-trigger="atardecer">
+              ATARDECER
+            </button>
           </div>
-        </figure>
+        </div>
+
+        <!-- Fundido atmosférico suave hacia el Capítulo I (cero arcos) -->
+        <div class="hero__exit-veil" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- TRANSICIÓN DOMO CURVO + NUBE REAL: MARFIL -> CIELO PASTEL (#C6D8E6) -->
-    <div class="dome-transition dome-transition--ivory-to-sky" aria-hidden="true">
-      <div class="dome-transition__cloud">
-        <picture>
-          <source srcset="./assets/img/nube-1-web.webp" type="image/webp">
-          <img src="./assets/img/nube-1.png" width="2500" height="1667" loading="lazy" decoding="async" alt="">
-        </picture>
+    <!-- 2. CAPÍTULO I — NUESTRA INSPIRACIÓN (Mar Integrado de Fondo — 100dvh) -->
+    <section class="inspiration" id="capitulo-01" data-chapter="01" data-telemetry="dark" aria-labelledby="titulo-01">
+      <div class="inspiration__bg" data-parallax="w" aria-hidden="true">
+        <img
+          class="inspiration__img"
+          data-parallax="img"
+          src="./assets/img/01-inspiracion.jpg"
+          width="1920"
+          height="1072"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          alt="Olas turquesa suaves sobre arena blanca iluminada en el Caribe colombiano">
       </div>
-      <svg class="dome-transition__arch" viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path d="M0,120 Q720,-36 1440,120 L1440,120 L0,120 Z" fill="#C6D8E6"/>
-      </svg>
-    </div>
+      <div class="inspiration__veil" aria-hidden="true"></div>
+      <div class="inspiration__edge-blend" aria-hidden="true"></div>
 
-    <!-- 2. CAPÍTULO II — UBICACIÓN (#C6D8E6) -->
-    <section class="scene scene--sky" id="capitulo-02" data-chapter="02" data-telemetry="dark" aria-labelledby="titulo-02">
-      <div class="wrap">
-        <header class="scene__header reveal-group">
-          <div class="scene__heading-col">
-            <p class="scene__eyebrow reveal-item">02 / UBICACIÓN</p>
-            <h2 class="scene__title scene__title--monumental reveal-item" id="titulo-02">
-              <span class="display-condensed">Punta Canoa</span>
-            </h2>
-            <p class="scene__subtitle reveal-item">Cartagena y su zona norte</p>
-          </div>
-          <p class="scene__text reveal-item">Ferrat se presenta desde su acceso en la vía nacional. El mapa ubica el proyecto y el club de playa en relación con Cartagena y su zona norte.</p>
+      <!-- Sombra orgánica sutil de hojas de palmera en movimiento lento -->
+      <svg class="palm-shadow palm-shadow--right" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <g fill="#102638">
+          <path d="M580 18C470 52 380 112 280 218C348 168 446 124 568 102C454 148 354 202 252 308C342 252 444 218 572 204C458 242 356 286 248 386C340 342 436 322 556 326C446 356 356 384 268 452C312 362 358 286 418 206C330 272 250 344 176 436C212 318 266 218 352 128C272 192 208 266 154 354C162 248 202 156 276 74C212 136 164 206 130 282C136 184 166 96 226 16C348 18 468 22 580 18Z"/>
+          <path d="M610 110C510 158 430 222 340 330C418 282 496 248 598 232C498 276 410 330 318 424C398 380 486 354 590 352C488 384 396 424 304 510C398 470 492 454 598 468L610 110Z" opacity="0.65"/>
+        </g>
+      </svg>
+
+      <div class="wrap inspiration__inner" data-scroll-reveal="w">
+        <img
+          class="ferrat-logo ferrat-logo--inspiration"
+          data-scroll-reveal="ctn"
+          src="./assets/img/logo-ferrat-navy.png"
+          width="1918"
+          height="796"
+          loading="eager"
+          decoding="async"
+          alt="Ferrat">
+        <p class="eyebrow" data-scroll-reveal="ctn">01 / NUESTRA INSPIRACIÓN</p>
+        <h2 class="inspiration__title" id="titulo-01" data-scroll-reveal="h">
+          Lo mejor del Mediterráneo cobra vida en el Caribe colombiano.
+        </h2>
+        <div class="inspiration__prose">
+          <p class="inspiration__p" data-scroll-reveal="p">Inspirado en uno de los rincones más sofisticados de la Riviera Francesa: Saint-Jean-Cap-Ferrat.</p>
+          <p class="inspiration__p" data-scroll-reveal="p"><span translate="no">FERRAT</span> trae a Punta Canoa una nueva forma de habitar el lujo, donde la sofisticación europea se funde con la calidez auténtica del Caribe.</p>
+          <p class="inspiration__p" data-scroll-reveal="p">Y donde cada espacio ha sido creado para quienes saben que la belleza vive en los detalles.</p>
+          <p class="inspiration__p" data-scroll-reveal="p">Porque vivir en <span translate="no">FERRAT</span> no es adquirir una propiedad. Es pertenecer a algo verdaderamente extraordinario.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CAPÍTULO II — UBICACIÓN ESTRATÉGICA (Expansión Suave a Pantalla Completa — pin: true) -->
+    <section class="location-section" id="capitulo-02" data-chapter="02" data-telemetry="dark" aria-labelledby="titulo-02">
+      <div class="location-stage">
+        <svg class="palm-shadow palm-shadow--left" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+          <g fill="#102638">
+            <path d="M20 40C140 74 232 136 330 242C264 190 166 146 44 126C156 172 256 226 358 332C268 276 166 244 38 228C152 266 254 310 362 410C270 366 174 346 54 350C164 380 254 408 342 476C298 386 252 310 192 230C280 296 360 368 434 460C398 342 344 242 258 152C338 216 402 290 456 378C448 272 408 180 334 98C398 160 446 230 480 306C474 208 444 120 384 40C262 42 132 44 20 40Z"/>
+          </g>
+        </svg>
+
+        <header class="location-stage__head wrap">
+          <p class="eyebrow">02 / UBICACIÓN · PUNTA CANOA, CARTAGENA</p>
+          <h2 class="section-title" id="titulo-02">Punta Canoa y su conexión costera</h2>
         </header>
 
-        <div class="media-frame media-frame--map">
+        <div class="location-stage__frame" id="location-frame">
           <img
-            class="media-zoom"
+            class="location-stage__img"
             src="./assets/img/02-ubicacion-mapa.jpg"
-            width="8000"
-            height="4500"
+            width="3200"
+            height="1800"
             loading="eager"
             fetchpriority="high"
             decoding="async"
-            alt="Mapa de ubicación de Ferrat en Punta Canoa y la zona norte de Cartagena">
+            alt="Mapa de ubicación de Ferrat en Punta Canoa, el Club de Playa y la zona norte de Cartagena">
+        </div>
+
+        <div class="location-stage__caption" aria-live="polite">
+          <p class="location-stage__caption-label">Punta Canoa · Club de Playa</p>
+          <p class="location-stage__caption-text">Ferrat se presenta desde su acceso en la vía nacional. El mapa ubica el proyecto y el club de playa en relación con Cartagena y su zona norte.</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. CAPÍTULO III — VISIÓN DE CONJUNTO Y URBANISMO -->
-    <section class="chapter-group chapter-group--ivory" id="capitulo-03" data-chapter="03" data-telemetry="dark" aria-label="Visión de conjunto y urbanismo">
-      <!-- Escena 3A -->
-      <article class="scene scene--sky-to-ivory" id="escena-3a" aria-labelledby="titulo-3a">
-        <div class="wrap">
-          <header class="scene__header reveal-group">
-            <div class="scene__heading-col">
-              <p class="scene__eyebrow reveal-item">03 / VISIÓN DE CONJUNTO</p>
-              <h2 class="scene__title scene__title--monumental reveal-item" id="titulo-3a">
-                <span class="display-condensed">Master Plan</span>
-              </h2>
-              <p class="scene__subtitle reveal-item">Master plan del macrolote</p>
-            </div>
-            <p class="scene__text reveal-item">La vista general permite seguir el eje que entra desde la vía nacional, pasa entre los proyectos del macrolote y se acerca al frente costero.</p>
-          </header>
-
-          <div class="media-frame media-frame--wide169 media-wipe">
-            <img
-              class="media-zoom-soft"
-              src="./assets/img/03-masterplan.jpg"
-              width="8000"
-              height="4500"
-              loading="lazy"
-              decoding="async"
-              alt="Vista general del master plan del macrolote desde la vía nacional hasta el frente costero">
+    <!-- 4. CAPÍTULO III — VISIÓN DE CONJUNTO Y URBANISMO (Parallax Profundo Continuo) -->
+    <section class="urbanism-group" id="capitulo-03" data-chapter="03" data-telemetry="light" aria-label="Visión de conjunto y urbanismo">
+      <!-- 3A: Master plan del macrolote -->
+      <article class="vista-scene" id="escena-3a" aria-labelledby="titulo-3a">
+        <div class="vista-scene__bg" data-parallax="w">
+          <img
+            class="vista-scene__img"
+            data-parallax="img"
+            src="./assets/img/03-masterplan.jpg"
+            width="2880"
+            height="1620"
+            loading="lazy"
+            decoding="async"
+            alt="Vista aérea del master plan del macrolote desde la vía nacional hasta el frente costero">
+        </div>
+        <div class="vista-scene__scrim" aria-hidden="true"></div>
+        <div class="wrap vista-scene__content">
+          <div class="vista-scene__copy" data-parallax="ctn-up" data-scroll-reveal="w">
+            <p class="eyebrow eyebrow--light" data-scroll-reveal="ctn">03 / VISIÓN DE CONJUNTO</p>
+            <h2 class="vista-scene__title" id="titulo-3a" data-scroll-reveal="h">Master plan del macrolote</h2>
+            <p class="vista-scene__text" data-scroll-reveal="p">La vista general permite seguir el eje que entra desde la vía nacional, pasa entre los proyectos del macrolote y se acerca al frente costero.</p>
           </div>
         </div>
       </article>
 
-      <!-- Escena 3B -->
-      <article class="scene scene--ivory scene--split" id="escena-3b" aria-labelledby="titulo-3b">
-        <div class="wrap split-grid">
-          <div class="split-grid__copy reveal-group">
-            <p class="scene__eyebrow reveal-item">03 / VISIÓN DE CONJUNTO</p>
-            <h2 class="scene__title reveal-item" id="titulo-3b">Proyectos junto al eje vial</h2>
-            <p class="scene__text reveal-item">En el recorrido se distinguen conjuntos de edificios, sectores de casas y amenidades integradas al paisaje.</p>
-          </div>
-
-          <div class="split-grid__media">
-            <div class="media-frame media-frame--eje">
-              <img
-                class="media-parallax"
-                src="./assets/img/04-eje-vial.jpg"
-                width="1280"
-                height="769"
-                loading="lazy"
-                decoding="async"
-                alt="Proyectos residenciales, edificios y amenidades junto al eje vial">
-            </div>
+      <!-- 3B: Proyectos junto al eje vial -->
+      <article class="vista-scene vista-scene--right" id="escena-3b" aria-labelledby="titulo-3b">
+        <div class="vista-scene__bg" data-parallax="w">
+          <img
+            class="vista-scene__img"
+            data-parallax="img"
+            src="./assets/img/04-eje-vial.jpg"
+            width="1280"
+            height="769"
+            loading="lazy"
+            decoding="async"
+            alt="Conjuntos residenciales, edificios y amenidades integradas junto al eje vial">
+        </div>
+        <div class="vista-scene__scrim vista-scene__scrim--right" aria-hidden="true"></div>
+        <div class="wrap vista-scene__content">
+          <div class="vista-scene__copy" data-parallax="ctn-up" data-scroll-reveal="w">
+            <p class="eyebrow eyebrow--light" data-scroll-reveal="ctn">03 / VISIÓN DE CONJUNTO</p>
+            <h2 class="vista-scene__title" id="titulo-3b" data-scroll-reveal="h">Proyectos junto al eje vial</h2>
+            <p class="vista-scene__text" data-scroll-reveal="p">En el recorrido se distinguen conjuntos de edificios, sectores de casas y amenidades integradas al paisaje.</p>
           </div>
         </div>
       </article>
 
-      <!-- Escena 3C -->
-      <article class="scene scene--ivory scene--split scene--split-reverse" id="escena-3c" aria-labelledby="titulo-3c">
-        <div class="wrap split-grid">
-          <div class="split-grid__copy reveal-group">
-            <p class="scene__eyebrow reveal-item">04 / URBANISMO</p>
-            <h2 class="scene__title reveal-item" id="titulo-3c">Ferrat desde la vía nacional</h2>
-            <p class="scene__text reveal-item">El acceso conecta con las calles internas del sector de viviendas y sus áreas de recreación.</p>
-          </div>
-
-          <div class="split-grid__media">
-            <div class="media-frame media-frame--acceso">
-              <img
-                class="media-parallax"
-                src="./assets/img/05-urbanismo-acceso.jpg"
-                width="1280"
-                height="716"
-                loading="lazy"
-                decoding="async"
-                alt="Acceso a Ferrat desde la vía nacional hacia las calles internas y áreas de recreación">
-            </div>
+      <!-- 3C: Ferrat desde la vía nacional -->
+      <article class="vista-scene" id="escena-3c" aria-labelledby="titulo-3c">
+        <div class="vista-scene__bg" data-parallax="w">
+          <img
+            class="vista-scene__img"
+            data-parallax="img"
+            src="./assets/img/05-urbanismo-acceso.jpg"
+            width="1280"
+            height="716"
+            loading="lazy"
+            decoding="async"
+            alt="Acceso a Ferrat desde la vía nacional hacia las calles internas y áreas de recreación">
+        </div>
+        <div class="vista-scene__scrim" aria-hidden="true"></div>
+        <div class="wrap vista-scene__content">
+          <div class="vista-scene__copy" data-parallax="ctn-up" data-scroll-reveal="w">
+            <p class="eyebrow eyebrow--light" data-scroll-reveal="ctn">03 / URBANISMO</p>
+            <h2 class="vista-scene__title" id="titulo-3c" data-scroll-reveal="h">Ferrat desde la vía nacional</h2>
+            <p class="vista-scene__text" data-scroll-reveal="p">El acceso conecta con las calles internas del sector de viviendas y sus áreas de recreación.</p>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- TRANSICIÓN DOMO CURVO + NUBE REAL: MARFIL -> CIELO PASTEL (#C6D8E6) -->
-    <div class="dome-transition dome-transition--ivory-to-sky" aria-hidden="true">
-      <div class="dome-transition__cloud dome-transition__cloud--right">
-        <picture>
-          <source srcset="./assets/img/nube-1-web.webp" type="image/webp">
-          <img src="./assets/img/nube-1.png" width="2500" height="1667" loading="lazy" decoding="async" alt="">
-        </picture>
-      </div>
-      <svg class="dome-transition__arch" viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path d="M0,120 Q720,-36 1440,120 L1440,120 L0,120 Z" fill="#C6D8E6"/>
-      </svg>
-    </div>
-
-    <!-- 4. CAPÍTULO IV — GALERÍA HORIZONTAL POR SCROLL VERTICAL: RECORRIDO HACIA EL MAR -->
-    <section class="h-gallery" id="capitulo-04" data-chapter="04" data-telemetry="dark" aria-label="Recorrido hacia el mar">
-      <div class="h-stage">
-        <div class="h-stage__head wrap">
-          <p class="scene__eyebrow">05 / RECORRIDO HACIA EL MAR</p>
-          <h2 class="scene__title scene__title--monumental">
-            <span class="display-condensed">Camino al Mar</span>
-          </h2>
+    <!-- 5. CAPÍTULO IV — RECORRIDO HACIA EL MAR (Carrusel Horizontal con Respiro Lento — pin: true) -->
+    <section class="h-gallery" id="capitulo-04" aria-label="Recorrido hacia el mar">
+      <!-- Transición cromática cálida de brisa y sol (#F2EAE0 -> #E8D7C3) -->
+      <div class="h-prelude" data-chapter="04" data-telemetry="dark" data-scroll-reveal="w">
+        <svg class="palm-shadow palm-shadow--right" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+          <g fill="#102638">
+            <path d="M580 18C470 52 380 112 280 218C348 168 446 124 568 102C454 148 354 202 252 308C342 252 444 218 572 204C458 242 356 286 248 386C340 342 436 322 556 326C446 356 356 384 268 452C312 362 358 286 418 206C330 272 250 344 176 436C212 318 266 218 352 128C272 192 208 266 154 354C162 248 202 156 276 74C212 136 164 206 130 282C136 184 166 96 226 16C348 18 468 22 580 18Z"/>
+          </g>
+        </svg>
+        <div class="wrap h-prelude__inner">
+          <p class="eyebrow" data-scroll-reveal="ctn">04 / RECORRIDO HACIA EL MAR</p>
+          <h2 class="section-title" data-scroll-reveal="h">Camino hacia la playa</h2>
+          <p class="h-prelude__lead" data-scroll-reveal="p">Cinco tramos entre senderos arbolados, lagos serenos y paseos ajardinados hasta llegar al frente costero.</p>
         </div>
+      </div>
 
+      <div class="h-stage" data-chapter="04" data-telemetry="light">
         <div class="h-viewport">
           <div class="h-track" id="h-track">
-            <!-- Panel 4A -->
+            <!-- Panel 1 -->
             <article class="h-panel" id="escena-4a">
-              <div class="h-panel__media media-frame media-frame--wide169">
-                <img
-                  src="./assets/img/06-via-principal.jpg"
-                  width="1280"
-                  height="720"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Vía principal arbolada con sendero peatonal y ciclorruta hacia el mar">
-              </div>
-              <div class="h-panel__caption">
+              <img
+                class="h-panel__img"
+                src="./assets/img/06-via-principal.jpg"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                alt="La vía principal arbolada con sendero peatonal y ciclorruta hacia el mar">
+              <div class="h-panel__scrim" aria-hidden="true"></div>
+              <div class="wrap h-panel__content">
+                <span class="h-panel__index">01 / 05</span>
                 <h3 class="h-panel__title">La vía principal</h3>
-                <p class="scene__text">Desde Ferrat, el recorrido continúa por una vía arbolada con espacio para caminar y circular en bicicleta.</p>
+                <p class="h-panel__text">Desde Ferrat, el recorrido continúa por una vía arbolada con espacio para caminar y circular en bicicleta.</p>
               </div>
             </article>
 
-            <!-- Panel 4B-1 -->
+            <!-- Panel 2 -->
             <article class="h-panel" id="escena-4b">
-              <div class="h-panel__media media-frame media-frame--wide169">
-                <img
-                  src="./assets/img/07-bulevar-lago-1.jpg"
-                  width="1176"
-                  height="662"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Primera perspectiva del bulevar junto al lago, la vía y los andenes">
-              </div>
-              <div class="h-panel__caption">
-                <h3 class="h-panel__title">Bulevar junto al lago</h3>
-                <p class="scene__text">El bulevar recorre el lago y los edificios integrando el paisaje acuático al recorrido.</p>
+              <img
+                class="h-panel__img"
+                src="./assets/img/07-bulevar-lago-1.jpg"
+                width="1176"
+                height="662"
+                loading="lazy"
+                decoding="async"
+                alt="Primera vista del bulevar junto al lago y los edificios residenciales">
+              <div class="h-panel__scrim" aria-hidden="true"></div>
+              <div class="wrap h-panel__content">
+                <span class="h-panel__index">02 / 05</span>
+                <h3 class="h-panel__title">Bulevar junto al lago I</h3>
+                <p class="h-panel__text">El bulevar recorre el lago y los edificios integrando el paisaje acuático al recorrido.</p>
               </div>
             </article>
 
-            <!-- Panel 4B-2 -->
+            <!-- Panel 3 -->
             <article class="h-panel" id="escena-4b-2">
-              <div class="h-panel__media media-frame media-frame--wide169">
-                <img
-                  src="./assets/img/08-bulevar-lago-2.jpg"
-                  width="1176"
-                  height="660"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Segunda perspectiva del bulevar junto al lago, la ciclorruta y los edificios">
-              </div>
-              <div class="h-panel__caption">
-                <h3 class="h-panel__title">Bulevar y ciclorruta</h3>
-                <p class="scene__text">Las dos perspectivas muestran cómo se relacionan la vía, la ciclorruta y los andenes.</p>
+              <img
+                class="h-panel__img"
+                src="./assets/img/08-bulevar-lago-2.jpg"
+                width="1176"
+                height="660"
+                loading="lazy"
+                decoding="async"
+                alt="Segunda vista del bulevar junto al lago, la ciclorruta y los andenes">
+              <div class="h-panel__scrim" aria-hidden="true"></div>
+              <div class="wrap h-panel__content">
+                <span class="h-panel__index">03 / 05</span>
+                <h3 class="h-panel__title">Bulevar junto al lago II</h3>
+                <p class="h-panel__text">La vía, la ciclorruta y los andenes acompañan la arquitectura frente al espejo de agua.</p>
               </div>
             </article>
 
-            <!-- Panel 4C -->
+            <!-- Panel 4 -->
             <article class="h-panel" id="escena-4c">
-              <div class="h-panel__media media-frame media-frame--ultrawide">
-                <img
-                  src="./assets/img/09-parqueadero-playa.jpg"
-                  width="1146"
-                  height="589"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Zona de parqueadero como punto de transición cerca de la playa">
-              </div>
-              <div class="h-panel__caption">
+              <img
+                class="h-panel__img"
+                src="./assets/img/09-parqueadero-playa.jpg"
+                width="1146"
+                height="589"
+                loading="lazy"
+                decoding="async"
+                alt="Zona de parqueadero como punto de transición cerca de la playa">
+              <div class="h-panel__scrim" aria-hidden="true"></div>
+              <div class="wrap h-panel__content">
+                <span class="h-panel__index">04 / 05</span>
                 <h3 class="h-panel__title">Parqueadero cerca de la playa</h3>
-                <p class="scene__text">El parqueadero funciona como punto de transición entre la llegada en vehículo y el tramo final hacia el Beach Club.</p>
+                <p class="h-panel__text">El parqueadero funciona como punto de transición entre la llegada en vehículo y el tramo final hacia el Beach Club.</p>
               </div>
             </article>
 
-            <!-- Panel 4D -->
+            <!-- Panel 5 -->
             <article class="h-panel" id="escena-4d">
-              <div class="h-panel__media media-frame media-frame--ultrawide">
-                <img
-                  src="./assets/img/10-paseo-beach-club.jpg"
-                  width="1146"
-                  height="589"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Paseo ajardinado de acceso hacia el Beach Club">
-              </div>
-              <div class="h-panel__caption">
+              <img
+                class="h-panel__img"
+                src="./assets/img/10-paseo-beach-club.jpg"
+                width="1146"
+                height="589"
+                loading="lazy"
+                decoding="async"
+                alt="Paseo ajardinado de acceso hacia el Beach Club de Ferrat">
+              <div class="h-panel__scrim" aria-hidden="true"></div>
+              <div class="wrap h-panel__content">
+                <span class="h-panel__index">05 / 05</span>
                 <h3 class="h-panel__title">Paseo de acceso al Beach Club</h3>
-                <p class="scene__text">La propuesta muestra un paseo ajardinado para completar el trayecto a pie, en bicicleta o en vehículo ligero.</p>
+                <p class="h-panel__text">Un paseo ajardinado permite completar el trayecto a pie, en bicicleta o en vehículo ligero frente al mar.</p>
               </div>
             </article>
           </div>
         </div>
 
-        <div class="h-progress wrap" aria-hidden="true">
+        <div class="h-stage__hud wrap" aria-hidden="true">
           <div class="h-progress__track">
             <span class="h-progress__fill" id="h-progress-fill"></span>
           </div>
+          <span class="h-stage__count" id="h-stage-count">01 / 05</span>
         </div>
       </div>
     </section>
 
-    <!-- TRANSICIÓN DOMO CURVO + NUBE CREPUSCULAR: CIELO PASTEL -> NOCHE COSTERA (#0C2033) -->
-    <div class="dome-transition dome-transition--sky-to-night" aria-hidden="true">
-      <div class="dome-transition__cloud dome-transition__cloud--dusk">
-        <picture>
-          <source srcset="./assets/img/nube-1-web.webp" type="image/webp">
-          <img src="./assets/img/nube-1.png" width="2500" height="1667" loading="lazy" decoding="async" alt="">
-        </picture>
-      </div>
-      <svg class="dome-transition__arch" viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path d="M0,120 Q720,-36 1440,120 L1440,120 L0,120 Z" fill="#0C2033"/>
-      </svg>
-    </div>
-
-    <!-- 5. CAPÍTULO V — PICO EMOCIONAL: TRANSICIÓN ATARDECER -> DÍA -->
-    <section class="beach-peak" id="capitulo-05" data-chapter="05" data-telemetry="light" aria-label="Llegada al mar: Atardecer y Día">
-      <div class="beach-stage">
-        <!-- Estado 1: Atardecer (#0C2033) -->
-        <article class="beach-phase beach-phase--sunset" id="escena-5a" aria-labelledby="titulo-5a">
-          <div class="wrap beach-phase__inner">
-            <header class="scene__header">
-              <div class="scene__heading-col">
-                <p class="scene__eyebrow">06 / LLEGADA AL MAR · ATARDECER</p>
-                <h2 class="scene__title scene__title--monumental" id="titulo-5a">
-                  <span class="display-condensed">Beach Club</span>
-                </h2>
-              </div>
-              <p class="scene__text">El club de playa es el destino del recorrido y el punto central de la experiencia turística.</p>
-            </header>
-
-            <div class="media-frame media-frame--peak media-frame--dark">
-              <img
-                class="beach-phase__img-sunset"
-                src="./assets/img/11-beach-club-atardecer.jpg"
-                width="1280"
-                height="720"
-                loading="lazy"
-                decoding="async"
-                alt="Vista al atardecer del Beach Club de Ferrat frente al mar Caribe">
-            </div>
-          </div>
-        </article>
-
-        <!-- Bruma de nube de transición entre Atardecer y Día -->
-        <div class="beach-mist" aria-hidden="true">
-          <picture>
-            <source srcset="./assets/img/nube-1-web.webp" type="image/webp">
-            <img src="./assets/img/nube-1.png" width="2500" height="1667" loading="lazy" decoding="async" alt="">
-          </picture>
+    <!-- 6. CAPÍTULO V — LLEGADA AL MAR: BEACH CLUB (Atmósfera Atardecer #0E1E2E) -->
+    <section class="beach-section" id="capitulo-05" data-chapter="05" data-telemetry="light" aria-label="Llegada al mar: Beach Club">
+      <!-- Vista 5A: Beach Club al atardecer -->
+      <article class="vista-scene vista-scene--twilight" id="escena-5a" aria-labelledby="titulo-5a">
+        <div class="vista-scene__bg" data-parallax="w">
+          <img
+            class="vista-scene__img"
+            data-parallax="img"
+            src="./assets/img/11-beach-club-atardecer.jpg"
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            alt="Vista al atardecer del Beach Club de Ferrat frente al mar Caribe">
         </div>
-
-        <!-- Estado 2: Día (#F6F4EF) -->
-        <article class="beach-phase beach-phase--day" id="escena-5b" aria-labelledby="titulo-5b">
-          <div class="wrap beach-phase__inner">
-            <header class="scene__header">
-              <div class="scene__heading-col">
-                <p class="scene__eyebrow">06 / LLEGADA AL MAR · DÍA</p>
-                <h2 class="scene__title scene__title--monumental" id="titulo-5b">
-                  <span class="display-condensed">Frente al Mar</span>
-                </h2>
-                <p class="scene__subtitle">La experiencia frente al mar</p>
-              </div>
-              <p class="scene__text">La vista desde la playa muestra las zonas de descanso, los pabellones y las terrazas del club.</p>
-            </header>
-
-            <div class="media-frame media-frame--peak">
-              <img
-                class="beach-phase__img-day"
-                src="./assets/img/12-experiencia-frente-mar.jpg"
-                width="1280"
-                height="720"
-                loading="lazy"
-                decoding="async"
-                alt="Zonas de descanso, pabellones y terrazas del Beach Club vistas desde la playa">
-            </div>
-          </div>
-        </article>
-
-        <!-- Indicador tipográfico pasivo de atmósfera (no interactivo) -->
-        <div class="beach-state-bar wrap" aria-hidden="true">
-          <span class="beach-state__label is-active" id="label-sunset">ATARDECER</span>
-          <span class="beach-state__dot"></span>
-          <span class="beach-state__label" id="label-day">DÍA</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. CAPÍTULO VI — MODELOS DE VIVIENDA: CASA TIPO 3 -->
-    <section class="chapter-group chapter-group--ivory" id="capitulo-06" data-chapter="06" data-telemetry="dark" aria-label="Modelos de vivienda: Casa Tipo 3">
-      <!-- Escena 6A -->
-      <article class="scene scene--ivory" id="escena-6a" aria-labelledby="titulo-6a">
-        <div class="wrap">
-          <header class="scene__header reveal-group">
-            <div class="scene__heading-col">
-              <p class="scene__eyebrow reveal-item">07 / MODELOS DE VIVIENDA · CASA TIPO 3</p>
-              <h2 class="scene__title scene__title--monumental reveal-item" id="titulo-6a">
-                <span class="display-condensed">Casa Tipo 3</span>
-              </h2>
-              <p class="scene__subtitle reveal-item">Fachada principal</p>
-            </div>
-            <p class="scene__text reveal-item">Una vivienda de un nivel con acceso enmarcado por madera, celosías y vegetación tropical.</p>
-          </header>
-
-          <div class="media-frame media-frame--casa-front">
-            <img
-              class="media-zoom-soft"
-              src="./assets/img/13-casa-tipo3-fachada.jpg"
-              width="1536"
-              height="871"
-              loading="lazy"
-              decoding="async"
-              alt="Fachada principal de la Casa Tipo 3 con acceso en madera, celosías y vegetación tropical">
+        <div class="vista-scene__scrim vista-scene__scrim--twilight" aria-hidden="true"></div>
+        <div class="wrap vista-scene__content">
+          <div class="vista-scene__copy vista-scene__copy--wide" data-parallax="ctn-up" data-scroll-reveal="w">
+            <p class="eyebrow eyebrow--gold" data-scroll-reveal="ctn">05 / LLEGADA AL MAR · BEACH CLUB</p>
+            <h2 class="vista-scene__quote" id="titulo-5a" data-scroll-reveal="h">
+              “El club de playa es el destino del recorrido y el punto central de la experiencia turística.”
+            </h2>
           </div>
         </div>
       </article>
 
-      <!-- Escena 6B -->
-      <article class="scene scene--sky scene--split scene--split-reverse" id="escena-6b" aria-labelledby="titulo-6b">
-        <div class="wrap split-grid">
-          <div class="split-grid__copy reveal-group">
-            <p class="scene__eyebrow reveal-item">07 / MODELOS DE VIVIENDA · CASA TIPO 3</p>
-            <h2 class="scene__title reveal-item" id="titulo-6b">Fachada posterior</h2>
-            <p class="scene__text reveal-item">La terraza y la pérgola conectan los espacios interiores con el jardín y la piscina.</p>
-          </div>
-
-          <div class="split-grid__media">
-            <div class="media-frame media-frame--casa-back">
-              <img
-                class="media-zoom-soft"
-                src="./assets/img/14-casa-tipo3-posterior.jpg"
-                width="1536"
-                height="910"
-                loading="lazy"
-                decoding="async"
-                alt="Fachada posterior de la Casa Tipo 3 con terraza, pérgola, jardín y piscina">
-            </div>
-          </div>
+      <!-- Vista 5B: La experiencia frente al mar -->
+      <article class="vista-scene vista-scene--twilight" id="escena-5b" aria-labelledby="titulo-5b">
+        <div class="vista-scene__bg" data-parallax="w">
+          <img
+            class="vista-scene__img"
+            data-parallax="img"
+            src="./assets/img/12-experiencia-frente-mar.jpg"
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            alt="Zonas de descanso, pabellones y terrazas del Beach Club vistas desde la playa">
         </div>
-      </article>
-
-      <!-- Escena 6C — Plano arquitectónico (object-fit: contain) -->
-      <article class="scene scene--ivory scene--plan" id="escena-6c" aria-labelledby="titulo-6c">
-        <div class="wrap">
-          <header class="scene__header reveal-group">
-            <div class="scene__heading-col">
-              <p class="scene__eyebrow reveal-item">07 / MODELOS DE VIVIENDA · CASA TIPO 3</p>
-              <h2 class="scene__title reveal-item" id="titulo-6c">Primera Planta Tipo B</h2>
-            </div>
-            <p class="scene__text reveal-item">Dos habitaciones con baño, cocina comedor, sala, terraza con piscina y parqueadero.</p>
-          </header>
-
-          <div class="media-frame media-frame--plan">
-            <img
-              class="media-plan"
-              src="./assets/img/15-casa-tipo3-planta.jpg"
-              width="1388"
-              height="1133"
-              loading="lazy"
-              decoding="async"
-              alt="Plano arquitectónico de la Primera Planta Tipo B de la Casa Tipo 3">
-          </div>
-        </div>
-      </article>
-
-      <!-- Escena 6D -->
-      <article class="scene scene--ivory" id="escena-6d" aria-labelledby="titulo-6d">
-        <div class="wrap">
-          <header class="scene__header reveal-group">
-            <div class="scene__heading-col">
-              <p class="scene__eyebrow reveal-item">07 / MODELOS DE VIVIENDA · CASA TIPO 3</p>
-              <h2 class="scene__title reveal-item" id="titulo-6d">Interior</h2>
-            </div>
-            <p class="scene__text reveal-item">La cocina comedor se abre a la terraza. La madera, los tonos arena y la luz filtrada definen el ambiente.</p>
-          </header>
-
-          <div class="media-frame media-frame--interior">
-            <img
-              class="media-parallax"
-              src="./assets/img/16-casa-tipo3-interior.jpg"
-              width="1266"
-              height="898"
-              loading="lazy"
-              decoding="async"
-              alt="Interior de cocina comedor abierta a la terraza en tonos arena y madera">
+        <div class="vista-scene__scrim vista-scene__scrim--twilight" aria-hidden="true"></div>
+        <div class="wrap vista-scene__content">
+          <div class="vista-scene__copy" data-parallax="ctn-up" data-scroll-reveal="w">
+            <p class="eyebrow eyebrow--gold" data-scroll-reveal="ctn">05 / BEACH CLUB</p>
+            <h2 class="vista-scene__title" id="titulo-5b" data-scroll-reveal="h">La experiencia frente al mar</h2>
+            <p class="vista-scene__text" data-scroll-reveal="p">La vista desde la playa muestra las zonas de descanso, los pabellones y las terrazas del club frente al horizonte turquesa.</p>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- TRANSICIÓN DOMO CURVO: MARFIL -> NOCHE COSTERA (#0C2033) -->
-    <div class="dome-transition dome-transition--ivory-to-night" aria-hidden="true">
-      <div class="dome-transition__cloud dome-transition__cloud--dusk">
-        <picture>
-          <source srcset="./assets/img/nube-1-web.webp" type="image/webp">
-          <img src="./assets/img/nube-1.png" width="2500" height="1667" loading="lazy" decoding="async" alt="">
-        </picture>
-      </div>
-      <svg class="dome-transition__arch" viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path d="M0,120 Q720,-36 1440,120 L1440,120 L0,120 Z" fill="#0C2033"/>
-      </svg>
-    </div>
+    <!-- 7. CAPÍTULO VI — MODELOS DE VIVIENDA: CASA TIPO 3 -->
+    <section class="casa-section" id="capitulo-06" aria-label="Modelos de vivienda: Casa Tipo 3">
+      <!-- Galería Full-Screen 6A: Fachada principal -->
+      <article class="vista-scene vista-scene--architecture" id="escena-6a" data-chapter="06" data-telemetry="light" aria-labelledby="titulo-6a">
+        <div class="vista-scene__bg" data-parallax="w">
+          <img
+            class="vista-scene__img vista-scene__img--overscan"
+            data-parallax="img"
+            src="./assets/img/13-casa-tipo3-fachada.jpg"
+            width="1536"
+            height="871"
+            loading="lazy"
+            decoding="async"
+            alt="Fachada principal de la Casa Tipo 3 con acceso en madera, celosías y vegetación tropical">
+        </div>
+        <div class="vista-scene__scrim" aria-hidden="true"></div>
+        <div class="wrap vista-scene__content">
+          <div class="vista-scene__copy" data-parallax="ctn-up" data-scroll-reveal="w">
+            <p class="eyebrow eyebrow--gold" data-scroll-reveal="ctn">06 / MODELOS DE VIVIENDA · CASA TIPO 3</p>
+            <h2 class="vista-scene__title" id="titulo-6a" data-scroll-reveal="h">Fachada principal</h2>
+            <p class="vista-scene__text" data-scroll-reveal="p">Una vivienda de un nivel con acceso enmarcado por madera, celosías y vegetación tropical.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Galería Full-Screen 6B: Fachada posterior -->
+      <article class="vista-scene vista-scene--architecture" id="escena-6b" data-chapter="06" data-telemetry="light" aria-labelledby="titulo-6b">
+        <div class="vista-scene__bg" data-parallax="w">
+          <img
+            class="vista-scene__img vista-scene__img--overscan"
+            data-parallax="img"
+            src="./assets/img/14-casa-tipo3-posterior.jpg"
+            width="1536"
+            height="910"
+            loading="lazy"
+            decoding="async"
+            alt="Fachada posterior de la Casa Tipo 3 con terraza, pérgola, jardín y piscina">
+        </div>
+        <div class="vista-scene__scrim" aria-hidden="true"></div>
+        <div class="wrap vista-scene__content">
+          <div class="vista-scene__copy" data-parallax="ctn-up" data-scroll-reveal="w">
+            <p class="eyebrow eyebrow--gold" data-scroll-reveal="ctn">06 / CASA TIPO 3</p>
+            <h2 class="vista-scene__title" id="titulo-6b" data-scroll-reveal="h">Fachada posterior — Terraza y piscina</h2>
+            <p class="vista-scene__text" data-scroll-reveal="p">La terraza y la pérgola conectan los espacios interiores con el jardín y la piscina privada.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Galería Full-Screen 6C: Interior -->
+      <article class="vista-scene vista-scene--architecture" id="escena-6c-interior" data-chapter="06" data-telemetry="light" aria-labelledby="titulo-6d">
+        <div class="vista-scene__bg" data-parallax="w">
+          <img
+            class="vista-scene__img"
+            data-parallax="img"
+            src="./assets/img/16-casa-tipo3-interior.jpg"
+            width="1266"
+            height="898"
+            loading="lazy"
+            decoding="async"
+            alt="Interior de cocina comedor abierta a la terraza en tonos arena y madera">
+        </div>
+        <div class="vista-scene__scrim" aria-hidden="true"></div>
+        <div class="wrap vista-scene__content">
+          <div class="vista-scene__copy" data-parallax="ctn-up" data-scroll-reveal="w">
+            <p class="eyebrow eyebrow--gold" data-scroll-reveal="ctn">06 / CASA TIPO 3</p>
+            <h2 class="vista-scene__title" id="titulo-6d" data-scroll-reveal="h">Interior — Cocina comedor abierta a la terraza</h2>
+            <p class="vista-scene__text" data-scroll-reveal="p">La cocina comedor se abre a la terraza. La madera, los tonos arena y la luz filtrada definen el ambiente.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Escena 6D: Plano Arquitectónico + Tarjeta Glassmorphism (once: true) -->
+      <article class="plan-scene" id="escena-plano" data-chapter="06" data-telemetry="dark" aria-labelledby="titulo-plano">
+        <svg class="palm-shadow palm-shadow--right" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+          <g fill="#102638">
+            <path d="M580 18C470 52 380 112 280 218C348 168 446 124 568 102C454 148 354 202 252 308C342 252 444 218 572 204C458 242 356 286 248 386C340 342 436 322 556 326C446 356 356 384 268 452C312 362 358 286 418 206C330 272 250 344 176 436C212 318 266 218 352 128C272 192 208 266 154 354C162 248 202 156 276 74C212 136 164 206 130 282C136 184 166 96 226 16C348 18 468 22 580 18Z"/>
+          </g>
+        </svg>
+
+        <div class="wrap plan-scene__inner">
+          <header class="plan-scene__head" data-scroll-reveal="w">
+            <div>
+              <p class="eyebrow" data-scroll-reveal="ctn">06 / PLANO ARQUITECTÓNICO · CASA TIPO 3</p>
+              <h2 class="section-title" id="titulo-plano" data-scroll-reveal="h">Primera Planta Tipo B</h2>
+            </div>
+            <p class="plan-scene__lead" data-scroll-reveal="p">Dos habitaciones con baño, cocina comedor, sala, terraza con piscina y parqueadero.</p>
+          </header>
+
+          <div class="plan-stage">
+            <div class="plan-stage__frame">
+              <img
+                class="plan-stage__img"
+                src="./assets/img/15-casa-tipo3-planta.jpg"
+                width="1388"
+                height="1133"
+                loading="lazy"
+                decoding="async"
+                alt="Plano arquitectónico de la Primera Planta Tipo B de la Casa Tipo 3">
+            </div>
+
+            <!-- Tarjeta Glassmorphism conectada abajo a la derecha (animación rápida y fija once: true) -->
+            <aside class="plan-card" data-plan-card aria-label="Cuadro de áreas de Casa Tipo 3 Básica">
+              <h3 class="plan-card__title" data-plan-item>CASA TIPO 3 BÁSICA – LOTE 221 M²</h3>
+              <span class="plan-card__divider plan-card__divider--strong" data-plan-line aria-hidden="true"></span>
+              <dl class="plan-card__list">
+                <div class="plan-card__row" data-plan-item>
+                  <dt>Área de construcción Piso 1</dt>
+                  <dd>58 m²</dd>
+                </div>
+                <span class="plan-card__divider" data-plan-line aria-hidden="true"></span>
+                <div class="plan-card__row" data-plan-item>
+                  <dt>Área zona de parqueo</dt>
+                  <dd>26.4 m²</dd>
+                </div>
+                <span class="plan-card__divider" data-plan-line aria-hidden="true"></span>
+                <div class="plan-card__row" data-plan-item>
+                  <dt>Paisajismo</dt>
+                  <dd>55.4 m²</dd>
+                </div>
+                <span class="plan-card__divider" data-plan-line aria-hidden="true"></span>
+                <div class="plan-card__row" data-plan-item>
+                  <dt>Acceso</dt>
+                  <dd>7 m²</dd>
+                </div>
+                <span class="plan-card__divider" data-plan-line aria-hidden="true"></span>
+                <div class="plan-card__row" data-plan-item>
+                  <dt>Área de pérgola y celosías</dt>
+                  <dd>22.33 m²</dd>
+                </div>
+                <span class="plan-card__divider plan-card__divider--strong" data-plan-line aria-hidden="true"></span>
+                <div class="plan-card__row plan-card__row--total" data-plan-item>
+                  <dt>Subtotal</dt>
+                  <dd>168 m²</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </article>
+    </section>
   </main>
 
-  <!-- 7. CIERRE NOCTURNO COSTERO (#0C2033) -->
+  <!-- 8. CIERRE CINEMATOGRÁFICO — URBANIZACIÓN AL ATARDECER (100dvh) -->
   <footer class="closing" id="cierre" data-chapter="07" data-telemetry="light">
-    <div class="wrap closing__inner">
+    <div class="closing__media" aria-hidden="true">
+      <img
+        class="closing__img"
+        src="./assets/img/17-cierre-urbanizacion.jpg"
+        width="1600"
+        height="902"
+        loading="lazy"
+        decoding="async"
+        alt="Vista panorámica de las casas de Ferrat al atardecer en Punta Canoa">
+    </div>
+    <div class="closing__veil" aria-hidden="true"></div>
+
+    <div class="wrap closing__inner" data-scroll-reveal="w">
       <img
         class="ferrat-logo ferrat-logo--closing"
+        data-scroll-reveal="ctn"
         src="./assets/img/logo-ferrat-white.png"
         width="1918"
         height="796"
         loading="lazy"
         decoding="async"
         alt="Ferrat">
-      <span class="closing__hairline" aria-hidden="true"></span>
-      <p class="closing__location">Punta Canoa · Cartagena de Indias</p>
+      <span class="closing__hairline" data-scroll-reveal="ctn" aria-hidden="true"></span>
+      <p class="closing__location" data-scroll-reveal="ctn">PROYECTO URBANO EN PUNTA CANOA · CARTAGENA DE INDIAS, COLOMBIA</p>
       <a href="#inicio" class="back-to-top" id="back-to-top">
-        <svg class="back-to-top__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>Volver al inicio</span>
+        <span>Volver al inicio ↑</span>
       </a>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/CustomEase.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.21/dist/lenis.min.js" defer></script>
   <script src="./js/main.js" defer></script>
 </body>
 </html>
