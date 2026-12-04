@@ -1,31 +1,39 @@
 /* ==========================================================================
    FERRAT — Punta Canoa, Cartagena de Indias
-   Lenis + GSAP 3 + ScrollTrigger (PC, iPad y Móvil a 60 FPS)
+   Lenis 1.1.18 + GSAP 3.12.5 + ScrollTrigger (PC, iPad y Móvil a 60 FPS)
    ========================================================================== */
 
 (() => {
   'use strict';
 
+  let lenis = null;
   let refreshTimer = null;
-  let lenisInstance = null;
 
   function scheduleRefresh() {
     if (typeof window.ScrollTrigger === 'undefined') return;
     window.clearTimeout(refreshTimer);
     refreshTimer = window.setTimeout(() => {
       window.ScrollTrigger.refresh();
-    }, 140);
+    }, 150);
   }
 
-  function initImageLoadHandlers() {
-    const images = document.querySelectorAll('main img, footer img');
-    images.forEach((img) => {
-      if (img.complete) {
-        if (img.naturalWidth > 0) scheduleRefresh();
-        return;
-      }
+  function initImageLoadWatch() {
+    const imgs = document.querySelectorAll('main img, footer img');
+    imgs.forEach((img) => {
+      if (img.complete) return;
       img.addEventListener('load', scheduleRefresh, { once: true });
     });
+  }
+
+  function setTelemetryState({ chapter, isLight }) {
+    const telemetry = document.querySelector('.scroll-telemetry');
+    const currentEl = document.getElementById('telemetry-current');
+    if (telemetry && typeof isLight === 'boolean') {
+      telemetry.classList.toggle('is-light', isLight);
+    }
+    if (currentEl && chapter) {
+      currentEl.textContent = chapter;
+    }
   }
 
   function initBackToTop() {
@@ -34,66 +42,28 @@
 
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      if (lenisInstance) {
-        lenisInstance.scrollTo(0, { duration: 1.4 });
+      if (lenis) {
+        lenis.scrollTo(0, { duration: 1.5 });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
   }
 
-  function setRailLight(isLight) {
-    const rail = document.querySelector('.scroll-rail');
-    if (rail) {
-      rail.classList.toggle('is-light', isLight);
-    }
-  }
-
-  function initScrollProgressRail(gsap, ScrollTrigger) {
-    const rail = document.querySelector('.scroll-rail');
-    const fill = document.querySelector('.scroll-rail__fill');
-    if (!rail || !fill) return;
-
-    gsap.fromTo(
-      fill,
-      { scaleY: 0 },
-      {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: document.body,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: true
-        }
-      }
-    );
-
-    const closing = document.getElementById('cierre');
-    if (closing) {
-      ScrollTrigger.create({
-        trigger: closing,
-        start: 'top center',
-        onEnter: () => setRailLight(true),
-        onLeaveBack: () => setRailLight(false)
-      });
-    }
-  }
-
   function initHeroEntrance(gsap) {
-    const heroItems = document.querySelectorAll(
-      '.hero-sky__eyebrow, .hero-sky__brand, .hero-sky__monument, .hero-sky__meta'
+    const items = document.querySelectorAll(
+      '.hero-sky__eyebrow, .hero-sky__brand, .hero-sky__monument, .hero-sky__tagline, .hero-sky__meta'
     );
-    if (!heroItems.length) return;
+    if (!items.length) return;
 
     gsap.fromTo(
-      heroItems,
-      { y: 22, opacity: 0.01 },
+      items,
+      { y: 24, opacity: 0.01 },
       {
         y: 0,
         opacity: 1,
-        duration: 1.05,
-        stagger: 0.1,
+        duration: 1.1,
+        stagger: 0.09,
         ease: 'power3.out',
         clearProps: 'transform,opacity'
       }
@@ -109,32 +79,39 @@
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
 
+    // Inicialización blindada de Lenis + GSAP ScrollTrigger
     if (typeof window.Lenis !== 'undefined') {
-      lenisInstance = new window.Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1.5
-      });
+      try {
+        lenis = new window.Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 1.05,
+          touchMultiplier: 1.6
+        });
 
-      lenisInstance.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => {
-        lenisInstance.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      } catch (e) {
+        console.warn('Lenis fallback to native scroll:', e);
+      }
     }
 
     initHeroEntrance(gsap);
 
-    // 0. Hero Dimensional Cielo Costero + Partición de Nubes (Pinned 100dvh)
+    // ------------------------------------------------------------------------
+    // 0. HERO DIMENSIONAL CIELO COSTERO + NUBES REALES + DOMO CURVO (Pinned)
+    // ------------------------------------------------------------------------
     const heroSky = document.getElementById('inicio');
     if (heroSky) {
       const heroTl = gsap.timeline({
         scrollTrigger: {
           trigger: heroSky,
           start: 'top top',
-          end: () => '+=' + Math.round(window.innerHeight * 1.35),
+          end: () => '+=' + Math.round(window.innerHeight * 1.45),
           pin: true,
           pinSpacing: true,
           scrub: 1,
@@ -143,48 +120,46 @@
         }
       });
 
-      ScrollTrigger.create({
-        trigger: heroSky,
-        start: 'top top',
-        end: () => '+=' + Math.round(window.innerHeight * 1.85),
-        invalidateOnRefresh: true,
-        onEnter: () => setRailLight(true),
-        onEnterBack: () => setRailLight(true),
-        onLeave: () => setRailLight(false)
-      });
-
       heroTl
         .to(
-          '.hero-sky__clouds-back',
-          { xPercent: -8, yPercent: -12, ease: 'none', duration: 1 },
+          '.hero-cloud--back',
+          { xPercent: -10, yPercent: -14, opacity: 0.18, ease: 'none', duration: 1 },
           0
         )
         .to(
           '.hero-sky__center',
-          { yPercent: 18, scale: 0.94, opacity: 0.12, ease: 'none', duration: 0.85 },
+          { yPercent: 20, scale: 0.94, opacity: 0.08, ease: 'none', duration: 0.9 },
+          0.08
+        )
+        .to(
+          '.hero-cloud--left',
+          { xPercent: -34, yPercent: -16, opacity: 0.18, ease: 'none', duration: 1 },
           0
         )
         .to(
-          '.cloud-bank--left',
-          { xPercent: -30, yPercent: -20, opacity: 0.15, ease: 'none', duration: 1 },
+          '.hero-cloud--right',
+          { xPercent: 34, yPercent: -16, opacity: 0.18, ease: 'none', duration: 1 },
           0
         )
-        .to(
-          '.cloud-bank--right',
-          { xPercent: 30, yPercent: -20, opacity: 0.15, ease: 'none', duration: 1 },
-          0
+        .fromTo(
+          '.dome-arch--hero',
+          { scaleY: 0.72 },
+          { scaleY: 1.35, ease: 'none', duration: 0.85 },
+          0.15
         );
     }
 
-    // 1. Manifiesto (#capitulo-01): Parallax opuesto en botánica caribeña + wipe fotográfico
+    // ------------------------------------------------------------------------
+    // 1. MANIFIESTO BOTÁNICO (#capitulo-01)
+    // ------------------------------------------------------------------------
     const manifesto = document.getElementById('capitulo-01');
     if (manifesto) {
       gsap.fromTo(
-        '.botanical--tl',
-        { yPercent: -8, rotation: -3 },
+        '.botanical-canopy',
+        { yPercent: -6, scale: 1.02 },
         {
-          yPercent: 10,
-          rotation: 3,
+          yPercent: 8,
+          scale: 1.08,
           ease: 'none',
           scrollTrigger: {
             trigger: manifesto,
@@ -196,11 +171,11 @@
       );
 
       gsap.fromTo(
-        '.botanical--br',
-        { yPercent: 10, rotation: 3 },
+        '.botanical-corner',
+        { yPercent: 10, rotation: -2 },
         {
-          yPercent: -12,
-          rotation: -3,
+          yPercent: -10,
+          rotation: 2.5,
           ease: 'none',
           scrollTrigger: {
             trigger: manifesto,
@@ -212,35 +187,18 @@
       );
     }
 
-    // Wipes arquitectónicos con clip-path (Manifiesto y Master Plan)
-    document.querySelectorAll('.media-wipe').forEach((frame) => {
-      gsap.fromTo(
-        frame,
-        { clipPath: 'inset(7% 0% 7% 0%)' },
-        {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: frame,
-            start: 'top 92%',
-            end: 'center center',
-            scrub: 0.9
-          }
-        }
-      );
-    });
+    // Transiciones de domo curvo + nubes entre capítulos
+    document.querySelectorAll('.dome-transition').forEach((gate) => {
+      const cloud = gate.querySelector('.dome-transition__cloud');
+      const arch = gate.querySelector('.dome-transition__arch');
+      const moveRight = cloud && cloud.classList.contains('dome-transition__cloud--right');
 
-    // Transiciones atmosféricas con nubes entre capítulos
-    document.querySelectorAll('.cloud-transition').forEach((gate) => {
-      const leftCloud = gate.querySelector('.cloud-drift--left');
-      const rightCloud = gate.querySelector('.cloud-drift--right');
-
-      if (leftCloud) {
+      if (cloud) {
         gsap.fromTo(
-          leftCloud,
-          { xPercent: 8 },
+          cloud,
+          { xPercent: moveRight ? -10 : 10 },
           {
-            xPercent: -14,
+            xPercent: moveRight ? 16 : -16,
             ease: 'none',
             scrollTrigger: {
               trigger: gate,
@@ -252,12 +210,12 @@
         );
       }
 
-      if (rightCloud) {
+      if (arch) {
         gsap.fromTo(
-          rightCloud,
-          { xPercent: -8 },
+          arch,
+          { scaleY: 0.65 },
           {
-            xPercent: 14,
+            scaleY: 1.25,
             ease: 'none',
             scrollTrigger: {
               trigger: gate,
@@ -270,7 +228,9 @@
       }
     });
 
-    // 2. Mapa Punta Canoa (#capitulo-02): Acercamiento nítido
+    // ------------------------------------------------------------------------
+    // 2 & 3. MAPA + MASTER PLAN + WIPES + PARALLAX
+    // ------------------------------------------------------------------------
     const mapZoom = document.querySelector('#capitulo-02 .media-zoom');
     if (mapZoom) {
       gsap.fromTo(
@@ -289,31 +249,23 @@
       );
     }
 
-    // Revelados tipográficos seguros en todo dispositivo (opacity 0.01 -> 1)
-    document.querySelectorAll('.reveal-group').forEach((group) => {
-      const items = group.querySelectorAll('.reveal-item');
-      if (!items.length) return;
-
+    document.querySelectorAll('.media-wipe').forEach((frame) => {
       gsap.fromTo(
-        items,
-        { y: 24, opacity: 0.01 },
+        frame,
+        { clipPath: 'inset(7% 0% 7% 0%)' },
         {
-          y: 0,
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          clipPath: 'inset(0% 0% 0% 0%)',
+          ease: 'none',
           scrollTrigger: {
-            trigger: group,
-            start: 'top 88%',
-            once: true
+            trigger: frame,
+            start: 'top 92%',
+            end: 'center center',
+            scrub: 0.9
           }
         }
       );
     });
 
-    // Parallax GPU suave en vistas panorámicas y divididas
     document.querySelectorAll('.media-parallax').forEach((img) => {
       const frame = img.closest('.media-frame');
       if (!frame) return;
@@ -335,90 +287,173 @@
       );
     });
 
-    // 4B. Díptico sincronizado (Bulevar junto al lago)
-    const diptych = document.querySelector('#escena-4b .diptych');
-    if (diptych) {
-      const leftItem = diptych.querySelector('.diptych__item--left');
-      const rightItem = diptych.querySelector('.diptych__item--right');
+    // ------------------------------------------------------------------------
+    // 4. GALERÍA HORIZONTAL IMPULSADA POR SCROLL VERTICAL (#capitulo-04)
+    // ------------------------------------------------------------------------
+    const hGallery = document.getElementById('capitulo-04');
+    const hStage = hGallery ? hGallery.querySelector('.h-stage') : null;
+    const hTrack = document.getElementById('h-track');
+    const hProgress = document.getElementById('h-progress-fill');
 
-      if (leftItem && rightItem) {
-        gsap.fromTo(
-          leftItem,
-          { yPercent: () => (window.innerWidth >= 768 ? 7 : 3) },
-          {
-            yPercent: () => (window.innerWidth >= 768 ? -5 : -2),
-            ease: 'none',
-            scrollTrigger: {
-              trigger: diptych,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.9,
-              invalidateOnRefresh: true
-            }
-          }
-        );
+    if (hGallery && hStage && hTrack) {
+      const mm = gsap.matchMedia();
 
-        gsap.fromTo(
-          rightItem,
-          { yPercent: () => (window.innerWidth >= 768 ? -6 : 4) },
-          {
-            yPercent: () => (window.innerWidth >= 768 ? 6 : -2),
-            ease: 'none',
-            scrollTrigger: {
-              trigger: diptych,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.9,
-              invalidateOnRefresh: true
-            }
+      mm.add('(min-width: 900px)', () => {
+        const getTravel = () => Math.max(0, hTrack.scrollWidth - window.innerWidth);
+
+        const hTween = gsap.to(hTrack, {
+          x: () => -getTravel(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hStage,
+            start: 'top top',
+            end: () => '+=' + Math.max(window.innerHeight * 1.6, getTravel()),
+            pin: true,
+            pinSpacing: true,
+            scrub: 1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true
           }
-        );
-      }
+        });
+
+        if (hProgress) {
+          gsap.fromTo(
+            hProgress,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: hStage,
+                start: 'top top',
+                end: () => '+=' + Math.max(window.innerHeight * 1.6, getTravel()),
+                scrub: 1,
+                invalidateOnRefresh: true
+              }
+            }
+          );
+        }
+
+        return () => {
+          hTween.kill();
+        };
+      });
+
+      mm.add('(max-width: 899px)', () => {
+        const panels = hTrack.querySelectorAll('.h-panel');
+        panels.forEach((panel) => {
+          gsap.fromTo(
+            panel,
+            { y: 26, opacity: 0.01 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: panel,
+                start: 'top 88%',
+                once: true
+              }
+            }
+          );
+        });
+      });
     }
 
-    // 5A. Pico emocional: Beach Club Nocturno (Pinned 100dvh en todos los dispositivos)
-    const beachPeak = document.getElementById('escena-5a');
-    if (beachPeak) {
-      const beachImg = beachPeak.querySelector('.media-zoom-soft');
+    // ------------------------------------------------------------------------
+    // 5. PICO EMOCIONAL: TRANSICIÓN ATARDECER -> DÍA (#capitulo-05)
+    // ------------------------------------------------------------------------
+    const beachPeak = document.getElementById('capitulo-05');
+    const beachStage = beachPeak ? beachPeak.querySelector('.beach-stage') : null;
+    const labelSunset = document.getElementById('label-sunset');
+    const labelDay = document.getElementById('label-day');
+
+    if (beachPeak && beachStage) {
       const beachTl = gsap.timeline({
         scrollTrigger: {
-          trigger: beachPeak,
+          trigger: beachStage,
           start: 'top top',
-          end: () => '+=' + Math.round(window.innerHeight * 1.15),
+          end: () => '+=' + Math.round(window.innerHeight * 1.65),
           pin: true,
           pinSpacing: true,
           scrub: 1,
           anticipatePin: 1,
-          invalidateOnRefresh: true
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const isDay = self.progress >= 0.52;
+            beachStage.classList.toggle('is-day', isDay);
+            if (labelSunset && labelDay) {
+              labelSunset.classList.toggle('is-active', !isDay);
+              labelDay.classList.toggle('is-active', isDay);
+            }
+            setTelemetryState({ chapter: '05', isLight: !isDay });
+          }
         }
       });
 
-      if (beachImg) {
-        beachTl.fromTo(
-          beachImg,
-          { scale: 1.1 },
-          { scale: 1, ease: 'none', duration: 0.85 },
+      beachTl
+        .fromTo(
+          '.beach-phase__img-sunset',
+          { scale: 1.09 },
+          { scale: 1, ease: 'none', duration: 0.45 },
           0
+        )
+        .fromTo(
+          '.beach-mist',
+          { xPercent: 18, opacity: 0 },
+          { xPercent: -6, opacity: 0.72, ease: 'none', duration: 0.25 },
+          0.32
+        )
+        .to(
+          '.beach-mist',
+          { xPercent: -24, opacity: 0, ease: 'none', duration: 0.25 },
+          0.57
+        )
+        .fromTo(
+          '.beach-phase--day',
+          { opacity: 0 },
+          { opacity: 1, ease: 'none', duration: 0.34 },
+          0.42
+        )
+        .fromTo(
+          '.beach-phase__img-day',
+          { scale: 1.08 },
+          { scale: 1, ease: 'none', duration: 0.52 },
+          0.46
         );
-      }
-      beachTl.to({}, { duration: 0.15 });
-
-      ScrollTrigger.create({
-        trigger: beachPeak,
-        start: 'top center',
-        end: () => '+=' + (beachPeak.offsetHeight + Math.round(window.innerHeight * 1.15)),
-        invalidateOnRefresh: true,
-        onEnter: () => setRailLight(true),
-        onEnterBack: () => setRailLight(true),
-        onLeave: () => setRailLight(false),
-        onLeaveBack: () => setRailLight(false)
-      });
     }
 
-    // Zoom suave sin recorte en Manifiesto, Master Plan, 5B, 6A, 6B
+    // ------------------------------------------------------------------------
+    // 6 & 7. CASA TIPO 3, REVELADOS SEGUROS Y CIERRE
+    // ------------------------------------------------------------------------
+    document.querySelectorAll('.reveal-group').forEach((group) => {
+      const items = group.querySelectorAll('.reveal-item');
+      if (!items.length) return;
+
+      gsap.fromTo(
+        items,
+        { y: 24, opacity: 0.01 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: group,
+            start: 'top 90%',
+            once: true
+          }
+        }
+      );
+    });
+
     document
       .querySelectorAll(
-        '#capitulo-01 .media-zoom-soft, #escena-3a .media-zoom-soft, #escena-5b .media-zoom-soft, #escena-6a .media-zoom-soft, #escena-6b .media-zoom-soft'
+        '#capitulo-01 .media-zoom-soft, #escena-3a .media-zoom-soft, #escena-6a .media-zoom-soft, #escena-6b .media-zoom-soft'
       )
       .forEach((img) => {
         const frame = img.closest('.media-frame');
@@ -440,7 +475,6 @@
         );
       });
 
-    // 6C. Plano arquitectónico Primera Planta Tipo B (object-fit: contain)
     const planImg = document.querySelector('#escena-6c .media-plan');
     const planFrame = document.querySelector('#escena-6c .media-frame--plan');
     if (planImg && planFrame) {
@@ -455,14 +489,13 @@
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: planFrame,
-            start: 'top 84%',
+            start: 'top 86%',
             once: true
           }
         }
       );
     }
 
-    // 7. Cierre minimalista (#cierre)
     const closingInner = document.querySelector('.closing__inner');
     if (closingInner) {
       gsap.fromTo(
@@ -477,26 +510,86 @@
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: '#cierre',
-            start: 'top 86%',
+            start: 'top 88%',
             once: true
           }
         }
       );
     }
 
-    initScrollProgressRail(gsap, ScrollTrigger);
+    // ------------------------------------------------------------------------
+    // TELEMETRÍA GLOBAL ADAPTATIVA (Progreso 0..100%, Contador 01..07, Contraste)
+    // ------------------------------------------------------------------------
+    const telemetryFill = document.querySelector('.telemetry__fill');
+    const telemetryCue = document.getElementById('telemetry-cue');
 
-    // Recalcular triggers cuando fuentes e imágenes estén listas en PC, iPad y móvil
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    if (telemetryFill) {
+      gsap.fromTo(
+        telemetryFill,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.body,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: true,
+            onUpdate: (self) => {
+              if (telemetryCue) {
+                telemetryCue.classList.toggle('is-hidden', self.progress >= 0.93);
+              }
+            }
+          }
+        }
+      );
     }
-    window.addEventListener('load', () => {
-      window.setTimeout(() => ScrollTrigger.refresh(), 150);
+
+    document.querySelectorAll('[data-chapter]').forEach((section) => {
+      const chapter = section.dataset.chapter;
+      const isLight = section.dataset.telemetry === 'light';
+      const triggerEl =
+        section.parentElement && section.parentElement.classList.contains('pin-spacer')
+          ? section.parentElement
+          : section;
+
+      if (section.id === 'capitulo-05') {
+        ScrollTrigger.create({
+          trigger: triggerEl,
+          start: 'top center',
+          end: 'bottom center',
+          invalidateOnRefresh: true,
+          onEnter: () => setTelemetryState({ chapter: '05', isLight: true }),
+          onEnterBack: () => setTelemetryState({ chapter: '05', isLight: false })
+        });
+        return;
+      }
+
+      ScrollTrigger.create({
+        trigger: triggerEl,
+        start: 'top center',
+        end: 'bottom center',
+        invalidateOnRefresh: true,
+        onEnter: () => setTelemetryState({ chapter, isLight }),
+        onEnterBack: () => setTelemetryState({ chapter, isLight })
+      });
+    });
+
+    // Recálculo obligatorio tras carga de fuentes e imágenes en PC y móvil
+    Promise.all([
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+      new Promise((resolve) => {
+        if (document.readyState === 'complete') resolve();
+        else window.addEventListener('load', resolve, { once: true });
+      })
+    ]).then(() => {
+      ScrollTrigger.refresh();
+      window.setTimeout(() => ScrollTrigger.refresh(), 300);
     });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initImageLoadHandlers();
+    initImageLoadWatch();
     initBackToTop();
     initScrollytelling();
   });

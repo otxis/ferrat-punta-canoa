@@ -1,12 +1,12 @@
 /* ==========================================================================
    FERRAT — Punta Canoa, Cartagena de Indias
-   Editorial Luxury Coastal System (Referencia: ERA Residence) · 60 FPS
+   Sistema Editorial ERA Residence + Caribe · 60 FPS GPU-accelerated
    ========================================================================== */
 
 :root {
-  /* Paleta cromática oficial ERA Residence / Caribe */
+  /* Paleta cromática oficial */
   --sky-deep: #164E78;
-  --sky-light: #8BB4D4;
+  --sky-mid: #7BA9CC;
   --sky-pastel: #C6D8E6;
   --ivory: #F6F4EF;
   --ivory-surface: #ECE9E1;
@@ -16,20 +16,20 @@
   --ink-slate: #4A6073;
   --ink-on-dark: #F6F4EF;
   --muted-on-dark: #B6CADB;
-  --botanical-deep: #1E4D3B;
-  --botanical-mid: #2E6B52;
+  --gold-accent: #C8A97E;
   --hairline: rgba(16, 38, 56, 0.14);
 
   /* Tipografía */
   --font-display: 'Bodoni Moda', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-  /* Espaciado y ritmos */
+  /* Ritmo y retícula */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --measure-wrap: 1440px;
-  --gutter-left: clamp(2rem, 5vw, 4.75rem);
+  --gutter-left: clamp(3.35rem, 6.8vw, 6.25rem);
   --gutter-right: clamp(1.25rem, 4.2vw, 4.5rem);
-  --space-scene: clamp(4.25rem, 7.8vw, 7.25rem);
+  --space-scene: clamp(4.5rem, 8vw, 7.5rem);
 }
 
 /* ==========================================================================
@@ -99,7 +99,7 @@ body {
 }
 
 .hero-sky :focus-visible,
-.scene--night :focus-visible,
+.beach-phase--sunset :focus-visible,
 .closing :focus-visible {
   outline-color: #FFFFFF;
 }
@@ -114,14 +114,6 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: rgba(22, 78, 120, 0.35);
-}
-
-.svg-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
 }
 
 /* Skip link accesible */
@@ -154,48 +146,110 @@ body {
 }
 
 /* ==========================================================================
-   Indicador Minimalista Lateral de Progreso de Scroll
+   Telemetría Vertical Editorial Fija (Margen Izquierdo)
    ========================================================================== */
 
-.scroll-rail {
+.scroll-telemetry {
   position: fixed;
   top: 50%;
-  left: clamp(0.6rem, 1.5vw, 1.6rem);
-  z-index: 40;
+  left: clamp(16px, 2.2vw, 36px);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--ink-marine);
+  text-shadow: 0 0 12px rgba(246, 244, 239, 0.92);
   transform: translate3d(0, -50%, 0);
   pointer-events: none;
+  transition: color 0.35s var(--ease-editorial);
 }
 
-.scroll-rail__track {
+.scroll-telemetry.is-light {
+  color: #FFFFFF;
+  text-shadow: 0 1px 12px rgba(12, 32, 51, 0.45);
+}
+
+.telemetry__counter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry__sep,
+.telemetry__total {
+  opacity: 0.56;
+}
+
+.telemetry__track {
   position: relative;
-  display: block;
-  width: 2px;
-  height: min(34vh, 220px);
-  background-color: rgba(16, 38, 56, 0.16);
+  width: 1.5px;
+  height: 140px;
+  background-color: rgba(16, 38, 56, 0.18);
   transition: background-color 0.35s var(--ease-editorial);
 }
 
-.scroll-rail__fill {
+.scroll-telemetry.is-light .telemetry__track {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.telemetry__fill {
   display: block;
   width: 100%;
   height: 100%;
-  background-color: var(--ink-marine);
+  background-color: var(--gold-accent);
   transform-origin: top center;
   transform: scaleY(0);
   will-change: transform;
-  transition: background-color 0.35s var(--ease-editorial);
 }
 
-.scroll-rail.is-light .scroll-rail__track {
-  background-color: rgba(246, 244, 239, 0.24);
+.telemetry__cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  transition: opacity 0.35s var(--ease-editorial);
 }
 
-.scroll-rail.is-light .scroll-rail__fill {
-  background-color: var(--ivory);
+.telemetry__cue.is-hidden {
+  opacity: 0;
+}
+
+.telemetry__label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.telemetry__arrow {
+  display: block;
+  color: var(--gold-accent);
+  animation: telemetry-nudge 2s var(--ease-editorial) infinite;
+}
+
+@keyframes telemetry-nudge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+    opacity: 1;
+  }
 }
 
 /* ==========================================================================
-   Tipografía Editorial & Logotipos PNG Transparentes
+   Jerarquía Tipográfica y Logotipos Oficiales Transparentes
    ========================================================================== */
 
 .ferrat-logo {
@@ -205,12 +259,13 @@ body {
 }
 
 .ferrat-logo--hero {
-  width: clamp(13.5rem, 30vw, 24rem);
+  width: clamp(13rem, 28vw, 22rem);
   margin-inline: auto;
 }
 
 .ferrat-logo--manifesto {
-  width: clamp(8.5rem, 14vw, 11.5rem);
+  width: clamp(8.5rem, 13.5vw, 11.5rem);
+  margin-inline: auto;
   margin-bottom: 1.5rem;
 }
 
@@ -225,17 +280,17 @@ body {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: -0.03em;
-  line-height: 0.92;
-  padding-block: 0.08em;
+  line-height: 0.9;
+  padding-top: 0.14em;
   transform: scaleY(1.12);
-  transform-origin: left center;
+  transform-origin: center bottom;
 }
 
 .scene__eyebrow {
   margin: 0 0 0.85rem;
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: clamp(0.6875rem, 0.95vw, 0.78rem);
+  font-size: clamp(0.68rem, 0.85vw, 0.82rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--sky-deep);
@@ -243,12 +298,38 @@ body {
 
 .scene__title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-editorial);
   font-weight: 500;
-  font-size: clamp(1.95rem, 4.1vw, 3.65rem);
-  line-height: 1.04;
+  font-size: clamp(2.1rem, 4.1vw, 3.6rem);
+  line-height: 1.06;
   color: var(--ink-marine);
   text-wrap: balance;
+}
+
+.scene__title--monumental {
+  font-size: clamp(3rem, 7.6vw, 7.2rem);
+  line-height: 0.94;
+}
+
+.scene__subtitle {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  line-height: 1.25;
+  color: var(--ink-slate);
+}
+
+.scene__quote {
+  margin: 1rem auto 0;
+  max-width: 34ch;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.4vw, 2.1rem);
+  line-height: 1.28;
+  color: var(--ink-marine);
 }
 
 .scene__text {
@@ -257,13 +338,13 @@ body {
   font-family: var(--font-sans);
   font-weight: 400;
   font-size: clamp(0.95rem, 1.15vw, 1.05rem);
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--ink-slate);
   text-wrap: pretty;
 }
 
 /* ==========================================================================
-   0. Hero Dimensional Cielo Costero (#164E78 -> #8BB4D4) + Nubes Frontales
+   0. Hero Dimensional Cielo Costero + Nubes PNG Reales + Domo Curvo
    ========================================================================== */
 
 .hero-sky {
@@ -274,31 +355,63 @@ body {
   display: grid;
   place-items: center;
   overflow: clip;
-  background: linear-gradient(180deg, var(--sky-deep) 0%, #3E77A2 56%, var(--sky-light) 100%);
+  background: linear-gradient(180deg, var(--sky-deep) 0%, #3E7AA6 52%, var(--sky-mid) 100%);
   color: #FFFFFF;
   text-align: center;
 }
 
-.hero-sky__horizon {
+.hero-sky__horizon-photo {
   position: absolute;
   inset: auto 0 0 0;
-  height: 38%;
+  height: 56%;
+  opacity: 0.26;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(139, 180, 212, 0) 0%, rgba(246, 244, 239, 0.42) 100%);
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 45%, #000000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 45%, #000000 100%);
 }
 
-.hero-sky__clouds-back {
-  position: absolute;
-  inset: 6% -12% auto -12%;
-  height: 46%;
-  opacity: 0.58;
-  pointer-events: none;
-  will-change: transform;
-}
-
-.hero-sky__clouds-back svg {
+.hero-sky__horizon-photo img {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero-sky__horizon-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 78, 120, 0.72) 0%,
+    rgba(22, 78, 120, 0.22) 48%,
+    rgba(123, 169, 204, 0.55) 85%,
+    rgba(246, 244, 239, 0.35) 100%
+  );
+}
+
+.hero-cloud {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero-cloud img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+
+.hero-cloud--back {
+  top: 4%;
+  left: 50%;
+  width: clamp(44rem, 78vw, 76rem);
+  opacity: 0.42;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 1;
 }
 
 .hero-sky__center {
@@ -307,8 +420,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
-  padding-bottom: 4vh;
+  gap: 0.65rem;
+  padding-bottom: 6vh;
   will-change: transform, opacity;
 }
 
@@ -316,56 +429,79 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: clamp(0.7rem, 1.05vw, 0.8125rem);
-  letter-spacing: 0.24em;
+  font-size: clamp(0.68rem, 0.9vw, 0.82rem);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(246, 244, 239, 0.92);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .hero-sky__brand {
-  margin: 0.15rem 0 0.25rem;
+  margin: 0.15rem 0 0;
 }
 
 .hero-sky__monument {
-  margin: 0.25rem 0 0;
-  font-size: clamp(2.15rem, 5vw, 4.1rem);
+  margin: 0.15rem 0 0;
+  font-size: clamp(2.8rem, 7vw, 6.2rem);
   color: #FFFFFF;
 }
 
-.hero-sky__monument .display-condensed {
-  transform-origin: center center;
+.hero-sky__tagline {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.9vw, 1.55rem);
+  color: rgba(255, 255, 255, 0.94);
 }
 
 .hero-sky__meta {
-  margin: 0.4rem 0 0;
+  margin: 0.35rem 0 0;
   font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: clamp(0.72rem, 1vw, 0.85rem);
+  font-weight: 500;
+  font-size: clamp(0.68rem, 0.85vw, 0.78rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(246, 244, 239, 0.88);
+  color: rgba(255, 255, 255, 0.84);
 }
 
-.hero-sky__clouds-front {
-  position: absolute;
-  inset: auto -10% -4% -10%;
-  height: 44%;
+.hero-cloud--left {
+  bottom: -6%;
+  left: -10%;
+  width: clamp(28rem, 56vw, 58rem);
+  opacity: 0.86;
   z-index: 3;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  pointer-events: none;
 }
 
-.cloud-bank {
-  width: 62%;
+.hero-cloud--right {
+  bottom: -8%;
+  right: -12%;
+  width: clamp(30rem, 58vw, 60rem);
+  opacity: 0.84;
+  z-index: 3;
+}
+
+.hero-cloud--right img {
+  transform: scaleX(-1);
+}
+
+.dome-arch--hero {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: clamp(3.5rem, 8.5vw, 7.5rem);
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.dome-arch--hero svg {
+  display: block;
+  width: 100%;
   height: 100%;
-  opacity: 0.85;
-  will-change: transform, opacity;
 }
 
 /* ==========================================================================
-   1. Manifiesto Marfil (#F6F4EF) + Botánica Caribeña
+   1. Manifiesto Botánico en Marfil (#F6F4EF)
    ========================================================================== */
 
 .scene {
@@ -382,36 +518,54 @@ body {
   background-color: var(--sky-pastel);
 }
 
-.scene--sky-fade {
+.scene--sky-to-ivory {
   background: linear-gradient(180deg, var(--sky-pastel) 0%, var(--ivory) 100%);
 }
 
 .scene--manifesto {
-  padding-top: clamp(6.25rem, 11vw, 10.5rem);
-  padding-bottom: clamp(5rem, 9.5vw, 9rem);
+  padding-top: clamp(16.5rem, 25vw, 23.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
   overflow: clip;
 }
 
-.botanical {
+.botanical-canopy {
   position: absolute;
+  top: clamp(-6rem, -5vw, -2rem);
+  left: 50%;
+  width: 108vw;
+  min-width: 100%;
+  transform: translate3d(-50%, 0, 0);
   z-index: 1;
-  width: clamp(10rem, 19vw, 19.5rem);
-  height: auto;
   pointer-events: none;
+  opacity: 0.78;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 50%, rgba(0, 0, 0, 0.55) 75%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000000 50%, rgba(0, 0, 0, 0.55) 75%, transparent 98%);
   will-change: transform;
 }
 
-.botanical--tl {
-  top: -3rem;
-  left: -3rem;
-  opacity: 0.72;
+.botanical-canopy img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.botanical--br {
-  right: -2rem;
-  bottom: -2rem;
-  width: clamp(11rem, 22vw, 22rem);
-  opacity: 0.84;
+.botanical-corner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: clamp(11rem, 21vw, 22rem);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.65;
+  -webkit-mask-image: radial-gradient(circle at 20% 85%, #000000 52%, transparent 92%);
+  mask-image: radial-gradient(circle at 20% 85%, #000000 52%, transparent 92%);
+  will-change: transform;
+}
+
+.botanical-corner img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .manifesto-wrap {
@@ -420,76 +574,96 @@ body {
 }
 
 .manifesto-head {
-  max-width: 66rem;
-  margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
-}
-
-.manifesto-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2rem, 4vw, 4rem);
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .manifesto-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
 }
 
 .manifesto-prose {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  align-items: center;
+  text-align: center;
+  gap: 0.95rem;
+  max-width: 44rem;
+  margin-inline: auto;
+  margin-bottom: clamp(3rem, 5.5vw, 5rem);
 }
 
 .manifesto-prose .scene__text {
   color: var(--ink-marine);
 }
 
-.manifesto-visual {
+.manifesto-shoreline {
   margin: 0;
 }
 
 /* ==========================================================================
-   Transiciones Atmosféricas con Nubes Volumétricas
+   Transiciones de Domo Curvo + Nubes Reales entre Capítulos
    ========================================================================== */
 
-.cloud-transition {
+.dome-transition {
   position: relative;
   width: 100%;
-  height: clamp(6.5rem, 15vw, 13rem);
+  height: clamp(5.5rem, 13vw, 11rem);
   overflow: clip;
   pointer-events: none;
 }
 
-.cloud-transition--ivory-to-sky {
-  background: linear-gradient(180deg, var(--ivory) 0%, var(--sky-pastel) 100%);
+.dome-transition--ivory-to-sky {
+  background-color: var(--ivory);
 }
 
-.cloud-transition--to-night {
-  background: linear-gradient(180deg, var(--ivory) 0%, #3E5D77 50%, var(--night-coastal) 100%);
+.dome-transition--sky-to-night {
+  background-color: var(--sky-pastel);
 }
 
-.cloud-transition--night-to-ivory {
-  background: linear-gradient(180deg, var(--night-coastal) 0%, #6B8CA8 52%, var(--ivory) 100%);
+.dome-transition--ivory-to-night {
+  background-color: var(--ivory);
 }
 
-.cloud-drift {
+.dome-transition__cloud {
   position: absolute;
-  inset: -12% -16%;
-  width: 132%;
-  height: 124%;
+  top: -15%;
+  left: -8%;
+  width: clamp(26rem, 52vw, 52rem);
   opacity: 0.72;
+  z-index: 2;
+  will-change: transform;
+}
+
+.dome-transition__cloud--right {
+  left: auto;
+  right: -8%;
+}
+
+.dome-transition__cloud--dusk {
+  z-index: 0;
+  opacity: 0.22;
+}
+
+.dome-transition__cloud img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dome-transition__arch {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  width: 100%;
+  height: clamp(3.5rem, 8.5vw, 7.5rem);
+  z-index: 1;
+  transform-origin: bottom center;
   will-change: transform;
 }
 
 /* ==========================================================================
-   Retículas de Escenas, Split y Díptico
+   Encabezados, Split y Contenedores Fotográficos HD
    ========================================================================== */
 
-.chapter-group,
-.chapter-mar {
+.chapter-group {
   overflow-x: clip;
 }
 
@@ -497,20 +671,16 @@ body {
   background-color: var(--ivory);
 }
 
-.chapter-group--sky {
-  background-color: var(--sky-pastel);
-}
-
 .scene__header {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem 3rem;
-  margin-bottom: clamp(1.75rem, 3.6vw, 3rem);
+  margin-bottom: clamp(2rem, 3.8vw, 3.25rem);
 }
 
 @media (min-width: 900px) {
   .scene__header {
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     align-items: end;
   }
 
@@ -529,7 +699,7 @@ body {
 .split-grid__copy {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1rem;
 }
 
 .split-grid__copy .scene__eyebrow {
@@ -554,55 +724,6 @@ body {
   }
 }
 
-.diptych {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.25rem, 2.5vw, 2.25rem);
-}
-
-@media (min-width: 768px) {
-  .diptych {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-}
-
-.diptych__item {
-  will-change: transform;
-}
-
-/* ==========================================================================
-   Capítulo V — Pico Emocional en Azul Noche Costero (#0C2033)
-   ========================================================================== */
-
-.scene--night {
-  background-color: var(--night-coastal);
-  color: var(--ink-on-dark);
-}
-
-.scene--peak {
-  min-height: 100dvh;
-  display: flex;
-  align-items: center;
-  padding-block: clamp(2.5rem, 5vh, 4.5rem);
-}
-
-.scene--night .scene__eyebrow {
-  color: var(--muted-on-dark);
-}
-
-.scene--night .scene__title {
-  color: var(--ink-on-dark);
-}
-
-.scene--night .scene__text {
-  color: var(--muted-on-dark);
-}
-
-/* ==========================================================================
-   Contenedores Fotográficos HD (Proporciones Nativas & Máxima Nitidez)
-   ========================================================================== */
-
 .media-frame {
   position: relative;
   width: 100%;
@@ -622,22 +743,12 @@ body {
   aspect-ratio: 16 / 9;
 }
 
-.media-frame--peak {
-  aspect-ratio: 16 / 9;
-  width: min(100%, calc(60dvh * 16 / 9));
-  margin-inline: auto;
-}
-
 .media-frame--eje {
   aspect-ratio: 1280 / 769;
 }
 
 .media-frame--acceso {
   aspect-ratio: 1280 / 716;
-}
-
-.media-frame--diptych {
-  aspect-ratio: 16 / 9;
 }
 
 .media-frame--ultrawide {
@@ -654,7 +765,7 @@ body {
 
 .media-frame--interior {
   aspect-ratio: 1266 / 898;
-  max-width: 1120px;
+  max-width: 1140px;
   margin-inline: auto;
 }
 
@@ -699,6 +810,249 @@ body {
 }
 
 /* ==========================================================================
+   4. Galería Horizontal Impulsada por Scroll Vertical (Escenas 4A-4D)
+   ========================================================================== */
+
+.h-gallery {
+  position: relative;
+  background-color: var(--sky-pastel);
+  overflow-x: clip;
+}
+
+.h-stage {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.h-stage__head {
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.h-viewport {
+  width: 100%;
+  overflow: clip;
+}
+
+.h-track {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  padding-left: var(--gutter-left);
+  padding-right: var(--gutter-right);
+}
+
+.h-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  width: 100%;
+}
+
+.h-panel__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-editorial);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  line-height: 1.12;
+  color: var(--ink-marine);
+}
+
+.h-progress {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .h-stage {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: clamp(2rem, 4vh, 3.25rem);
+  }
+
+  .h-stage__head {
+    margin-bottom: 0;
+  }
+
+  .h-viewport {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding-block: 1rem;
+  }
+
+  .h-track {
+    flex-direction: row;
+    align-items: stretch;
+    gap: clamp(2.5rem, 4.5vw, 4.5rem);
+    width: max-content;
+    padding-left: var(--gutter-left);
+    padding-right: clamp(4rem, 10vw, 9rem);
+    will-change: transform;
+  }
+
+  .h-panel {
+    flex: 0 0 auto;
+    width: clamp(36rem, 58vw, 54rem);
+    justify-content: center;
+  }
+
+  .h-panel__media {
+    max-height: 52dvh;
+  }
+
+  .h-progress {
+    display: block;
+  }
+
+  .h-progress__track {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(16, 38, 56, 0.16);
+  }
+
+  .h-progress__fill {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--gold-accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+}
+
+/* ==========================================================================
+   5. Pico Emocional: Transición Atardecer (#0C2033) -> Día (#F6F4EF)
+   ========================================================================== */
+
+.beach-peak {
+  position: relative;
+  overflow: clip;
+  background-color: var(--night-coastal);
+}
+
+.beach-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 620px;
+  overflow: clip;
+}
+
+.beach-phase {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2.25rem, 5vh, 4rem);
+}
+
+.beach-phase--sunset {
+  z-index: 1;
+  background-color: var(--night-coastal);
+  color: var(--ink-on-dark);
+}
+
+.beach-phase--sunset .scene__eyebrow {
+  color: var(--gold-accent);
+}
+
+.beach-phase--sunset .scene__title {
+  color: var(--ink-on-dark);
+}
+
+.beach-phase--sunset .scene__text {
+  color: var(--muted-on-dark);
+}
+
+.beach-mist {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.beach-mist img {
+  width: clamp(46rem, 90vw, 88rem);
+  height: auto;
+  max-width: none;
+}
+
+.beach-phase--day {
+  z-index: 3;
+  background-color: var(--ivory);
+  color: var(--ink-marine);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.beach-phase__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.beach-phase__inner .scene__header {
+  margin-bottom: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+
+.media-frame--peak {
+  aspect-ratio: 16 / 9;
+  width: min(100%, calc(50dvh * 16 / 9));
+  margin-inline: auto;
+}
+
+.beach-phase__img-sunset,
+.beach-phase__img-day {
+  will-change: transform;
+}
+
+.beach-state-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.beach-state__label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.45);
+  transition: color 0.35s var(--ease-editorial), opacity 0.35s var(--ease-editorial);
+}
+
+.beach-state__label.is-active {
+  color: var(--gold-accent);
+}
+
+.beach-state__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--gold-accent);
+}
+
+.beach-stage.is-day .beach-state__label:not(.is-active) {
+  color: rgba(16, 38, 56, 0.4);
+}
+
+.beach-stage.is-day .beach-state__label.is-active {
+  color: var(--ink-marine);
+}
+
+/* ==========================================================================
    7. Cierre Nocturno Costero (#0C2033)
    ========================================================================== */
 
@@ -707,24 +1061,12 @@ body {
   overflow: clip;
   display: grid;
   place-items: center;
-  min-height: 62dvh;
+  min-height: 78dvh;
   padding-block: clamp(4.5rem, 10vw, 7.5rem);
   padding-bottom: max(4.5rem, env(safe-area-inset-bottom));
   background-color: var(--night-coastal);
   color: var(--ink-on-dark);
   text-align: center;
-}
-
-.closing__clouds {
-  position: absolute;
-  inset: 0;
-  opacity: 0.65;
-  pointer-events: none;
-}
-
-.closing__clouds svg {
-  width: 100%;
-  height: 100%;
 }
 
 .closing__inner {
@@ -733,16 +1075,21 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.1rem;
+  gap: 1.15rem;
+}
+
+.closing__hairline {
+  width: 3rem;
+  height: 1px;
+  background-color: var(--gold-accent);
 }
 
 .closing__location {
   margin: 0;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: clamp(0.72rem, 1.05vw, 0.85rem);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  letter-spacing: 0.04em;
   color: var(--muted-on-dark);
 }
 
@@ -752,14 +1099,14 @@ body {
   justify-content: center;
   gap: 0.65rem;
   min-height: 44px;
-  margin-top: 1.25rem;
-  padding: 0.65rem 1.5rem;
-  border: 1px solid rgba(246, 244, 239, 0.34);
+  margin-top: 0.85rem;
+  padding: 0.65rem 1.55rem;
+  border: 1px solid rgba(200, 169, 126, 0.45);
   color: var(--ink-on-dark);
   font-family: var(--font-sans);
   font-size: 0.8125rem;
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
   touch-action: manipulation;
@@ -768,8 +1115,8 @@ body {
 
 @media (hover: hover) and (pointer: fine) {
   .back-to-top:hover {
-    background-color: rgba(246, 244, 239, 0.1);
-    border-color: rgba(246, 244, 239, 0.8);
+    background-color: rgba(200, 169, 126, 0.14);
+    border-color: var(--gold-accent);
     transform: translate3d(0, -2px, 0);
   }
 }
@@ -780,6 +1127,7 @@ body {
 
 .back-to-top__icon {
   flex-shrink: 0;
+  color: var(--gold-accent);
 }
 
 /* ==========================================================================
@@ -789,30 +1137,52 @@ body {
 @media (max-width: 899px) {
   .media-frame--peak {
     width: 100%;
+    max-height: 44dvh;
   }
 
-  .scene--peak {
-    min-height: 88dvh;
+  .scene--manifesto {
+    padding-top: clamp(9.5rem, 24vw, 13.5rem);
   }
 }
 
 @media (max-width: 639px) {
-  .botanical {
-    width: clamp(7.5rem, 30vw, 11rem);
-    opacity: 0.36;
+  :root {
+    --gutter-left: 4.1rem;
   }
 
-  .botanical--tl {
+  .scroll-telemetry {
+    left: 10px;
+  }
+
+  .telemetry__track {
+    height: 96px;
+  }
+
+  .botanical-canopy {
     top: -1rem;
-    left: -1.25rem;
+    width: 122vw;
+    opacity: 0.65;
   }
 
-  .botanical--br {
-    right: -1.25rem;
-    bottom: -1rem;
+  .botanical-corner {
+    width: 40vw;
+    left: 0;
+    opacity: 0.34;
   }
 
-  .cloud-bank {
-    width: 78%;
+  .hero-cloud--left {
+    width: 96vw;
+    left: -22%;
+    bottom: -2%;
+  }
+
+  .hero-cloud--right {
+    width: 98vw;
+    right: -24%;
+    bottom: -3%;
+  }
+
+  .scene__title--monumental {
+    font-size: clamp(1.9rem, 8.1vw, 3rem);
   }
 }
